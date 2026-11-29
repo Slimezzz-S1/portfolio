@@ -11,15 +11,16 @@ import ScrollingImage from "@/components/ScrollingImage"
 import type { BaseComponentProps } from "@/lib/BaseComponentProps"
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { twMerge } from "tailwind-merge"
-import { useWindowSize } from "@/lib/useWIndowWitdh"
+import { useWindowSize } from "@/lib/useWIndowSize"
+import Loading from "@/components/Loading"
 
 export default function HeroSection() {
     const rootRef = useRef<HTMLDivElement | null>(null)
     const isVisible = useClientVisibility(rootRef)
 
     return (
-        <section ref={rootRef} className="p-8 w-full">
-            <div className="grid grid-cols-2 gap-2 lg:max-w-3xl mx-auto">
+        <section ref={rootRef} className="p-4 xs:p-4 xsm:p-6 sm:p-8 w-full">
+            <div className="grid grid-cols-2 gap-2 md:max-w-3xl mx-auto">
                 <div className="relative border-rainbow-radial border-4 rounded-lg overflow-hidden flex items-center justify-center p-4">
                     <AnimatedText text="About Me" className="text-4xl sm:text-7xl lg:text-8xl font-black" />
                 </div>
@@ -41,9 +42,11 @@ export default function HeroSection() {
                 </div>
 
                 <div className="border-4 rounded-2xl flex flex-col items-center  justify-center">
-                  <p className="text-2xl font-bold">
-                    test
+                  <p className="text-2xl font-bold text-center">
+                    Work in Progress
                   </p>
+
+                  <Loading isActivated />
                 </div>
             </div>
         </section>
@@ -86,8 +89,7 @@ function CarouselText({ amount, className, overrideClassName, children, ...rest 
     const set = setRef.current
     if (!container || !set) return
 
-    const update = () =>
-      setRepeat(Math.max(1, Math.ceil(container.clientWidth / set.offsetWidth)))
+    const update = () => setRepeat(Math.max(1, Math.ceil(container.clientWidth / set.offsetWidth)))
 
     update()
     const ro = new ResizeObserver(update)
@@ -104,18 +106,9 @@ function CarouselText({ amount, className, overrideClassName, children, ...rest 
       {...rest}
     >
       {Array.from({ length: 2 }).map((_, i) => (
-        <div
-            style={{"--duration" : `${duration}s`} as React.CSSProperties}
-            key={i}
-            aria-hidden={i === 1}
-            className="flex shrink-0 animate-[infinite-carousel_var(--duration)_linear_infinite]"
-        >
+        <div style={{"--duration" : `${duration}s`} as React.CSSProperties} key={i} aria-hidden={i === 1} className="flex shrink-0 animate-[infinite-carousel_var(--duration)_linear_infinite]" >
           {Array.from({ length: repeat }).map((_, r) => (
-            <div
-              key={r}
-              ref={i === 0 && r === 0 ? setRef : undefined}
-              className="flex shrink-0 items-center gap-8 pr-8"
-            >
+            <div key={r} ref={i === 0 && r === 0 ? setRef : undefined} className="flex shrink-0 items-center gap-8 pr-8" >
               {Array.from({ length: amount }).map((_, j) => (
                 <Fragment key={j}>{children}</Fragment>
               ))}

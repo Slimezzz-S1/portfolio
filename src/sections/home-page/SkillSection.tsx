@@ -169,7 +169,7 @@ export default function SkillSection() {
     const navigate = useNavigate()
 
     return (
-        <section className="p-8 flex flex-col gap-4 items-stretch">
+        <section className="p-4 xs:p-4 xsm:p-6 sm:p-8 flex flex-col gap-4 items-stretch">
             <SectionTitle text="Skills" direction="end" />
 
             <div>

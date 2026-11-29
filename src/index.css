@@ -41,6 +41,10 @@
   --animate-rainbow: rainbow 5s linear infinite;
   --animate-spin-icon: spin 2.5s linear infinite;
   --animate-bob: bob 2.5s ease infinite alternate;
+
+  --breakpoint-2xs: 20rem;
+  --breakpoint-xs: 23.75rem;
+  --breakpoint-xsm: 30rem;
 }
 
 @utility bg-rainbow-gradient {

@@ -27,7 +27,7 @@ export default function GallerySection() {
     }, [isVisibleOnce])
 
     return (
-        <section className="p-8">
+        <section className="p-4 xs:p-4 xsm:p-6 sm:p-8">
             <div ref={titleRef}>
                 <SectionTitle text="Gallery" direction="end" />
             </div>

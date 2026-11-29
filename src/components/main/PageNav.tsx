@@ -19,20 +19,22 @@ interface PageNavProps extends BaseComponentProps {
 }
 
 function NavBig({ name, Icon, idElement, summary, options, onClick } : Omit<NavProps, "element">) {
+
+	const onAnchorClick = (e : React.MouseEvent<HTMLAnchorElement>) => {
+		e.preventDefault()
+		onClick?.()
+
+		if (!document.querySelector("#" + idElement)) return
+
+		document.querySelector("#" + idElement)?.scrollIntoView(options ?? { behavior : "smooth", block : "center" })
+	}
+
 	return (
 		<a 
 			className="relative flex gap-2 justify-start border-l-3 px-3 py-2 items-center overflow-hidden group"
 			title={summary}
 			href={"#" + idElement}
-			onClick={(e)  => {
-				e.preventDefault()
-
-				onClick?.()
-
-				if (!document.querySelector("#" + idElement)) return
-
-				document.querySelector("#" + idElement)?.scrollIntoView(options ?? { behavior : "smooth", block : "center" })
-			}}
+			onClick={onAnchorClick}
 		>
 			<div className="absolute top-0 left-0 w-full h-full bg-linear-90 from-root-fg/50 to-none transition-transform translate-x-[-30%] group-hover:translate-x-0" />
 
@@ -62,7 +64,6 @@ export function PageHeaderNav({navList, onClick, className, style, overrideClass
 	const page = usePage()
 	const nav = page?.nav ?? (navList ?? [])
 
-
 	return (
 		<nav style={style} className={overrideClassName ? className : twMerge("flex gap-4", className)} {...rest}>
 			{nav.map((item, index) => (
@@ -72,11 +73,11 @@ export function PageHeaderNav({navList, onClick, className, style, overrideClass
 					onClick={(e) => {
 						e.preventDefault()
 
-				onClick?.()
+						onClick?.()
 
-				if (!document.querySelector("#" + item.idElement)) return
+						if (!document.querySelector("#" + item.idElement)) return
 
-				document.querySelector("#" + item.idElement)?.scrollIntoView(item.options ?? { behavior : "smooth", block : "center" })
+						document.querySelector("#" + item.idElement)?.scrollIntoView(item.options ?? { behavior : "smooth", block : "center" })
 					}}
 				>
 					<div className="self-center text-center w-full z-2">

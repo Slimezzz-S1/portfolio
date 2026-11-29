@@ -51,7 +51,7 @@ export default function AboutMeSection() {
     }, [isVisibleOnce])
 
     return (
-        <section ref={sectRef} className="p-8">
+        <section ref={sectRef} className="p-4 xs:p-4 xsm:p-6 sm:p-8">
             <div ref={wrapperRef} style={{"transform" : "translateX(100vw)"} as React.CSSProperties} className="flex flex-col md:flex-row justify-between gap-8">
                 <div className="flex-1 relative overflow-hidden">
                     <img ref={imageRef} style={{"transform" : "translateX(100%)"} as React.CSSProperties} src={image} alt="" className="object-cover rounded-2xl w-full h-full" />
