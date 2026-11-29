@@ -306,7 +306,7 @@ export const projectData : ProjectProps[] = [
 		image : posterzzzBannerImage,
 	},
 	{
-		name : "Grits",
+		name : "Z3",
 		summary : "X knockoff",
 		url : "",
 		currentStatus : "prototype",

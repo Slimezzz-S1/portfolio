@@ -51,7 +51,7 @@ export default function TodosSection({todoList = todos} : todoSectionProps) {
 	}, [isVisibleOnce])
 
 	return (
-		<section ref={sectRef} className="p-8 flex flex-col gap-4">
+		<section ref={sectRef} className="p-4 xs:p-4 xsm:p-6 sm:p-8 flex flex-col gap-4">
 			<SectionTitle text="Goals" />
 
 			<div>

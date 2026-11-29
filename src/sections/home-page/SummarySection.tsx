@@ -46,7 +46,7 @@ export default function SummarySection({summaryList = summaries} : SummarySectio
 	}, [isVisibleOnce])
 
 	return (
-		<section ref={sectRef} className="p-8">
+		<section ref={sectRef} className="p-4 xs:p-4 xsm:p-6 sm:p-8">
 			<SectionTitle text="About Me" />
 
 			<div className="flex flex-col lg:grid lg:grid-cols-3 lg:grid-rows-3 gap-4 min-h-80">

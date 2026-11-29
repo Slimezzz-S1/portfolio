@@ -50,7 +50,7 @@ const projects = projectData
 
 export default function ProjectSection({ projectData = projects } : ProjectSectionProps) {
 	return (
-		<section className="p-8">
+		<section className="p-4 xs:p-4 xsm:p-6 sm:p-8">
 			<SectionTitle text="Projects" direction="end" />
 
 			<div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 flex-col gap-4">
@@ -282,11 +282,11 @@ export function ProjectCard({ name, summary, url, image, video, mode, isActivate
 				{currentStatus && currentStatus !== "finished" && (
 					<div className="absolute top-0 left-0 w-full h-full pointer-events-none flex items-center justify-center transition-transform group-hover:scale-115 duration-500">
 						<div className="flex flex-col items-center justify-centerp pointer-events-auto">
-							<h2 className="text-3xl font-bold">
+							<h2 className="text-3xl font-bold text-center">
 								{currentStatus.toUpperCase()}
 							</h2>
 
-							<p>
+							<p className="text-center">
 								{currestStatusReason}
 							</p>
 						</div>
