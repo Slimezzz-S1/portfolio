@@ -1,0 +1,1 @@
+import{v as e,y as r}from"./index-DKMbC_I_.js";var s=r(),t=e();function c(){const e=(0,s.c)(1);let r;return e[0]===Symbol.for("react.memo_cache_sentinel")?(r=(0,t.jsx)("div",{className:"w-screen h-screen flex items-center justify-center",children:(0,t.jsx)("p",{className:"font-bold text-2xl",children:"404 error"})}),e[0]=r):r=e[0],r}export{c as default};
