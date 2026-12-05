@@ -32,9 +32,6 @@ importers:
       tailwind-merge:
         specifier: ^3.7.0
         version: 3.7.0
-      vite-imagetools:
-        specifier: ^12.0.2
-        version: 12.0.2(@types/node@24.13.2)(vite@8.1.0(@types/node@24.13.2)(jiti@2.7.0)(terser@5.51.2))
     devDependencies:
       '@babel/core':
         specifier: ^7.29.7
@@ -108,6 +105,9 @@ importers:
       vite:
         specifier: ^8.1.0
         version: 8.1.0(@types/node@24.13.2)(jiti@2.7.0)(terser@5.51.2)
+      vite-imagetools:
+        specifier: ^12.0.2
+        version: 12.0.2(@types/node@24.13.2)(vite@8.1.0(@types/node@24.13.2)(jiti@2.7.0)(terser@5.51.2))
       vite-plugin-image-optimizer:
         specifier: ^2.0.3
         version: 2.0.3(sharp@0.35.3(@types/node@24.13.2))(svgo@4.0.2)(vite@8.1.0(@types/node@24.13.2)(jiti@2.7.0)(terser@5.51.2))

@@ -38,7 +38,8 @@ export default defineConfig({
 			defaultDirectives: (url) => {
 				if (url.pathname.match(/\.(png|jpe?g)$/i)) {
 					return new URLSearchParams({
-						format: "webp"
+						format: "webp",
+						quality : "80"
 					})
 				}
 				return new URLSearchParams()
@@ -52,7 +53,6 @@ export default defineConfig({
 				alphaQuality : 100,
 				smartSubsample : true,
 				smartDeblock : true,
-				nearLossless : true
 			},
 			svg: {
 				multipass: true,
@@ -81,11 +81,7 @@ export default defineConfig({
 				minify : true
 			}
 		}),
-		svgr({
-			svgrOptions : {
-				svgo : true
-			}
-		}),
+		svgr(),
 		// viteSingleFilqe(),
 	],
 
