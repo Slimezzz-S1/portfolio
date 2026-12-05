@@ -5,43 +5,43 @@ import { useState, useEffect } from "react"
 import { twMerge } from "tailwind-merge"
 
 interface LoadingProps extends BaseComponentProps {
-    isActivated : boolean
+	isActivated : boolean
 }
 
 export default function Loading({ overrideClassName, className, isActivated, ...rest } : LoadingProps) {
-    const [addTimer, clearTimers] = useTimers()
-    const [amountDots, setAmountDots] = useState<number>(1)
+	const [addTimer, clearTimers] = useTimers()
+	const [amountDots, setAmountDots] = useState<number>(1)
 
-    useEffect(() => {
-        if (!isActivated) return () => {
-            clearTimers()
-        }
+	useEffect(() => {
+		if (!isActivated) return () => {
+			clearTimers()
+		}
 
-        const interval = setInterval(() => {
-            setAmountDots(prev => (prev % 3) + 1)
-        }, 1000)
+		const interval = setInterval(() => {
+			setAmountDots(prev => (prev % 3) + 1)
+		}, 1000)
 
-        addTimer(interval)
+		addTimer(interval)
 
 
-        return () => {
-            clearTimers()
-        }
-    }, [isActivated])
+		return () => {
+			clearTimers()
+		}
+	}, [isActivated])
 
-    return (
-        <div className={overrideClassName ? className : twMerge("flex flex-col items-center gap-4", className)} {...rest}>
-            <p className="text-2xl font-bold">
-                Loading{".".repeat(amountDots)}
-            </p>
+	return (
+		<div className={overrideClassName ? className : twMerge("flex flex-col items-center gap-4", className)} {...rest}>
+			<p className="text-2xl font-bold">
+				Loading{".".repeat(amountDots)}
+			</p>
 
-            <LoadingIcon />
-        </div>   
-    )
+			<LoadingIcon />
+		</div>   
+	)
 }
 
 export function LoadingIcon() {
-    return (
-        <div className="w-16 h-16 rounded-full bg-conic-0 from-white to-transparent animate-spin-icon [mask:radial-gradient(farthest-side,transparent_calc(100%-12px),#000_calc(100%-12px))]"/>
-    )
+	return (
+		<div className="w-16 h-16 rounded-full bg-conic-0 from-white to-transparent animate-spin-icon [mask:radial-gradient(farthest-side,transparent_calc(100%-12px),#000_calc(100%-12px))]"/>
+	)
 }

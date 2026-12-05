@@ -43,13 +43,13 @@ import type { TodoItemProps } from "@/sections/home-page/TodosSection"
 //// Main Hero
 
 export const rolesData : RolesDataProps = {
-    roles : [
-        "Front-end\nDeveloper",
-        "3D Artist",
-        "Video\nEditor"
-    ],
-    delayEachLetter : 25,
-    holdDuration : 2000
+	roles : [
+		"Front-end\nDeveloper",
+		"3D Artist",
+		"Video\nEditor"
+	],
+	delayEachLetter : 25,
+	holdDuration : 2000
 } as const
 
 
@@ -57,11 +57,11 @@ export const rolesData : RolesDataProps = {
 //// Epic Section
 
 export const epicSectionData : EpicSectionDataProps = {
-    roles : [
-        "3D Artist",
-        "Developer",
-        "Video Editor"
-    ]
+	roles : [
+		"3D Artist",
+		"Developer",
+		"Video Editor"
+	]
 } as const
 
 ////
@@ -101,191 +101,191 @@ export const summaryItemData : SummaryItemProps[] = [
 //// Skill
 
 export const languagesData : ItemProps[] = [
-    {
-        name : "HTML",
-        Icon : HTMLIcon,
-        color : "#E34F26"
-    },
-    {
-        name : "CSS",
-        Icon : CSSIcon,
-        color : "#1572B6"
-    },
-    {
-        name : "JavaScript",
-        Icon : JSIcon,
-        color : "#F7DF1E"
-    },
-    {
-        name : "TypeScript",
-        Icon : TSIcon,
-        color : "#3178C6"
-    },
-    {
-        name : "Python",
-        Icon : PythonIcon,
-        color : "#3776AB"
-    },
-    {
-        name : "Lua",
-        Icon : LuaIcon,
-        color : "#2C2D72"
-    },
+	{
+		name : "HTML",
+		Icon : HTMLIcon,
+		color : "#E34F26"
+	},
+	{
+		name : "CSS",
+		Icon : CSSIcon,
+		color : "#1572B6"
+	},
+	{
+		name : "JavaScript",
+		Icon : JSIcon,
+		color : "#F7DF1E"
+	},
+	{
+		name : "TypeScript",
+		Icon : TSIcon,
+		color : "#3178C6"
+	},
+	{
+		name : "Python",
+		Icon : PythonIcon,
+		color : "#3776AB"
+	},
+	{
+		name : "Lua",
+		Icon : LuaIcon,
+		color : "#2C2D72"
+	},
 ] as const
 
 export const toolsData : ItemProps[] = [
-    {
-        name : "Next.js",
-        Icon : NextIcon,
-        color : "#fff",
-        skillPercent : 60,
-        descriptions : [
-            "SPA App",
-            "REST API",
-            "Routing",
-        ]
-    },
-    // {
-    //     name : "Nuxt.js",
-    //     Icon : NuxtIcon,
-    //     color : "#00DC82",
-    //     skillPercent : 17,
-    // },
-    {
-        name : "Vue.js",
-        Icon : VueIcon,
-        color : "#4FC08D",
-        skillPercent : 20,
-        descriptions : [
-            "Basic use of utilities",
-        ]
-    },
-    {
-        name : "React.js",
-        Icon : ReactIcon,
-        color : "#61DAFB",
-        skillPercent : 76,
-        descriptions : [
-            "Custom hooks",
-            "SSR and SSG",
-            "Custom complex components",
-        ]
-    },
-    {
-        name : "TailwindCSS",
-        Icon : TailwindIcon,
-        color : "#06B6D4",
-        skillPercent : 62,
-        descriptions : [
-            "Custom utilities",
-            "Smooth animations",
-        ]
-    },
-    // {
-    //     name : "Laravel",
-    //     Icon : LaravelIcon,
-    //     color : "#FF2D20",
-    //     skillPercent : 15
-    // },
-    {
-        name : "PostgreSQL",
-        Icon : PGSQLIcon,
-        color : "#4169E1",
-        skillPercent : 35,
-        descriptions : [
-            "Basic SQL query"
-        ]
-    },
-    {
-        name : "Nest.js",
-        Icon : NestIcon,
-        skillPercent : 25,
-        color : "#E0234E",
-        descriptions : [
-            "Basic controllers and services",
-            "Basic routing"
-        ]
-    },
-    {
-        name : "Express.js",
-        Icon : ExpressIcon,
-        skillPercent : 5,
-        color : "#fff",
-        descriptions : [
-            "Learning phase"
-        ]
-    }
+	{
+		name : "Next.js",
+		Icon : NextIcon,
+		color : "#fff",
+		skillPercent : 60,
+		descriptions : [
+			"SPA App",
+			"REST API",
+			"Routing",
+		]
+	},
+	// {
+	//     name : "Nuxt.js",
+	//     Icon : NuxtIcon,
+	//     color : "#00DC82",
+	//     skillPercent : 17,
+	// },
+	{
+		name : "Vue.js",
+		Icon : VueIcon,
+		color : "#4FC08D",
+		skillPercent : 20,
+		descriptions : [
+			"Basic use of utilities",
+		]
+	},
+	{
+		name : "React.js",
+		Icon : ReactIcon,
+		color : "#61DAFB",
+		skillPercent : 76,
+		descriptions : [
+			"Custom hooks",
+			"SSR and SSG",
+			"Custom complex components",
+		]
+	},
+	{
+		name : "TailwindCSS",
+		Icon : TailwindIcon,
+		color : "#06B6D4",
+		skillPercent : 62,
+		descriptions : [
+			"Custom utilities",
+			"Smooth animations",
+		]
+	},
+	// {
+	//     name : "Laravel",
+	//     Icon : LaravelIcon,
+	//     color : "#FF2D20",
+	//     skillPercent : 15
+	// },
+	{
+		name : "PostgreSQL",
+		Icon : PGSQLIcon,
+		color : "#4169E1",
+		skillPercent : 35,
+		descriptions : [
+			"Basic SQL query"
+		]
+	},
+	{
+		name : "Nest.js",
+		Icon : NestIcon,
+		skillPercent : 25,
+		color : "#E0234E",
+		descriptions : [
+			"Basic controllers and services",
+			"Basic routing"
+		]
+	},
+	{
+		name : "Express.js",
+		Icon : ExpressIcon,
+		skillPercent : 5,
+		color : "#fff",
+		descriptions : [
+			"Learning phase"
+		]
+	}
 ] as const
 
 export const appsData : ItemProps[] = [
-    {
-        name : "Docker",
-        Icon : DockerIcon,
-        color : "#2496ED",
-    },
-    {
-        name : "Blender",
-        Icon : BlenderIcon,
-        color : "#EA7600"
-    },
-    {
-        name : "After Effects",
-        Icon : AEIcon,
-        color : "#9999FF"
-    },
-    {
-        name : "Photoshop",
-        Icon : PhotoshopIcon,
-        color : "#31A8FF"
-    },
-    {
-        name : "Davinci Resolve",
-        Icon : DavinciIcon,
-        color : "#233A51"
-    },
-    {
-        name : "Godot",
-        Icon : GodotIcon,
-        color : "#478CBF"
-    },
+	{
+		name : "Docker",
+		Icon : DockerIcon,
+		color : "#2496ED",
+	},
+	{
+		name : "Blender",
+		Icon : BlenderIcon,
+		color : "#EA7600"
+	},
+	{
+		name : "After Effects",
+		Icon : AEIcon,
+		color : "#9999FF"
+	},
+	{
+		name : "Photoshop",
+		Icon : PhotoshopIcon,
+		color : "#31A8FF"
+	},
+	{
+		name : "Davinci Resolve",
+		Icon : DavinciIcon,
+		color : "#233A51"
+	},
+	{
+		name : "Godot",
+		Icon : GodotIcon,
+		color : "#478CBF"
+	},
 ] as const
 
 ////
 //// Todos
 
 export const todoData : TodoItemProps[] = [
-    {
-        name : "Create 3D Animation",
-        isChecked : true
-    },
-    {
-        name : "Finish this portfolio",
-        isChecked : "halfway",
-        description : "Almost finished"
-    },
-    {
-        name : "Reach 100K Subscriber",
-        description : "",
-        isChecked : false
-    },
-    {
-        name : "Get a job",
-        isChecked : false
-    },
-    {
-        name : "Make a short movie",
-        description : "Coming soon",
-        isChecked : "halfway"
-    },
-    {
-        name : "Create a 3D game",
-        description : "Coming soon",
-        isChecked : "halfway"
-    },
-    {
-        name : "Learn ASL",
-        isChecked : "halfway"
-    },
+	{
+		name : "Create 3D Animation",
+		isChecked : true
+	},
+	{
+		name : "Finish this portfolio",
+		isChecked : "halfway",
+		description : "Almost finished"
+	},
+	{
+		name : "Reach 100K Subscriber",
+		description : "",
+		isChecked : false
+	},
+	{
+		name : "Get a job",
+		isChecked : false
+	},
+	{
+		name : "Make a short movie",
+		description : "Coming soon",
+		isChecked : "halfway"
+	},
+	{
+		name : "Create a 3D game",
+		description : "Coming soon",
+		isChecked : "halfway"
+	},
+	{
+		name : "Learn ASL",
+		isChecked : "halfway"
+	},
 ] as const
 
 ////
@@ -322,8 +322,8 @@ export const projectData : ProjectProps[] = [
 //// About Me
 
 export const aboutMeData : AboutMeDataProps = {
-    transitionTime : 800,
-    delay : 1100,
-    delayMid : 100,
-    roles : rolesData.roles
+	transitionTime : 800,
+	delay : 1100,
+	delayMid : 100,
+	roles : rolesData.roles
 }

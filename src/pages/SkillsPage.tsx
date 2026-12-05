@@ -7,17 +7,7 @@
 import WIPPage from "./WIPPage";
 
 export default function SkillsPage() {
-    return (
-        // <section className="w-full">
-        //     <h1 className="text-2xl font-bold">
-        //         Skills
-        //     </h1>
-
-        //     <Activities days={githubData.results} />
-        //     <Activities days={monkeytypeData.results} />
-        //     <Activities days={leetcodeData.results} />
-
-        // </section>
-        <WIPPage />
-    )
+	return (
+		<WIPPage />
+	)
 }

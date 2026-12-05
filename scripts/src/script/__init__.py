@@ -8,10 +8,28 @@ import math
 import json
 import csv
 import os
+import argparse
+
+# parser = argparse.ArgumentParser(
+#     description = "A small script for creating data"
+# )
+
+# parser.add_argument(
+#     "usecsv",
+#     type = bool,
+#     default = True,
+#     help = "let python use csv to fetch typing results",
+# )
+
+# args = parser.parse_args()
+
+# for _ in range(args.count):
+#     print(args.usecsv)
+
 
 def filepath_check(fp : Path | str) -> None:
     if not os.path.exists(fp):
-        raise FileNotFoundError(f"Filepath doesnt exists : {fp}")
+        raise FileNotFoundError(f"Filepath doesnt exist  : {fp}")
 
     return None
 
