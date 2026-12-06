@@ -4,10 +4,12 @@ import pages from '@/constants/data/pages'
 // COMPONENTS
 import { Routes, Route, HashRouter } from 'react-router'
 import { AppLayout } from '@mainComponents/AppCore'
+import ScrollToTop from './components/main/ScrollToTop'
 
 export default function App() {
 	return (
 		<HashRouter useTransitions={true}>
+			<ScrollToTop />
 			<Routes>
 				<Route element={<AppLayout />}>
 					{pages.map((page) => {
