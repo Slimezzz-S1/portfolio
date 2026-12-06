@@ -4,10 +4,34 @@
 // import monkeytypeData from "@/constants/data/monkeytype.json"
 // import leetcodeData from "@/constants/data/leetcode.json"
 
-import WIPPage from "./WIPPage";
+// import ProfileCard from "@/components/ProfileCard"
+import WIPPage from "./WIPPage"
+// import image from "@/assets/gallery/zyl/Zyl.png"
+import HeroSection from "@/sections/skills/HeroSection"
 
 export default function SkillsPage() {
 	return (
-		<WIPPage />
+		<section className="flex flex-col items-center w-full">
+
+			<HeroSection />
+
+			{/* <ProfileCard
+				profileImage={image}
+				title="test"
+				description="this is example of description"
+				stats={[
+					{
+						title : "test",
+						text : "meow"
+					}
+				]}
+			/> */}
+
+
+			<section className="p-4 xs:p-4 xsm:p-6 sm:p-8">
+				<WIPPage />
+			</section>
+
+		</section>
 	)
 }
