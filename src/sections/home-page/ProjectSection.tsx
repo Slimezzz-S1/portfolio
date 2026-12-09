@@ -258,7 +258,7 @@ export function ProjectCard({ name, summary, url, image, video, mode, isActivate
 					</div>
 				</div>
 
-				<div className="absolute top-0 left-0 w-full h-full bg-linear-0 from-black to-none group-hover:translate-y-12 transition-transform duration-400" />
+				<div className="absolute top-0 left-0 w-full h-full bg-linear-0 from-black to-transparent group-hover:translate-y-12 transition-transform duration-400" />
 
 				<div className="absolute bottom-0 left-0 w-full h-1/2 flex flex-col justify-end p-4 gap-4">
 					<h1 ref={titleRef} className="text-5xl font-bold">

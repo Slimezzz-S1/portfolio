@@ -6,6 +6,7 @@ import babel from '@rolldown/plugin-babel'
 import svgr from 'vite-plugin-svgr'
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 import { imagetools } from 'vite-imagetools'
+import { qrcode } from "vite-plugin-qrcode"
 // import { viteSingleFile } from "vite-plugin-singlefile"
 
 // https://vite.dev/config/
@@ -34,6 +35,9 @@ export default defineConfig({
 	},
 	
 	plugins: [
+		qrcode({
+			filter: (url) => !url.startsWith("http://192.168.136.1:")
+		}),
 		imagetools({
 			defaultDirectives: (url) => {
 				if (url.pathname.match(/\.(png|jpe?g)$/i)) {
