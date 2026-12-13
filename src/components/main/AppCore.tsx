@@ -12,9 +12,11 @@ import { createPortal } from "react-dom"
 import { Outlet } from "react-router"
 import { animate } from "animejs"
 import { Suspense } from "react"
+import type { BaseComponentProps } from "@/lib/BaseComponentProps"
+import { twMerge } from "tailwind-merge"
 
-interface AppBurgerProps {
-    onClick? : () => void
+interface AppBurgerProps extends BaseComponentProps {
+	onAction? : (e? : React.MouseEvent | React.KeyboardEvent) => void
     isToggled? : boolean
 }
 
@@ -108,13 +110,13 @@ export function AppHeader() {
             </div>
 
             <header className="relative bg-root-bg border-b-2 px-6 py-3 flex justify-between">
-                <HeaderLogo />
+                <HeaderLogo tabIndex={0} />
 
                 <div className="absolute top-0 left-0 w-full h-full p-[inherit] hidden lg:flex justify-center pointer-events-none">
                     <PageHeaderNav className="pointer-events-auto" />
                 </div>
 
-                <AppBurger onClick={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} />		
+                <AppBurger onAction={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} tabIndex={0} />
             </header>
         </div>
 
@@ -125,17 +127,34 @@ export function AppHeader() {
 	)
 }
 
-function HeaderLogo() {
+interface HeaderLogoProps extends BaseComponentProps {}
+
+function HeaderLogo({ onClick, className, onKeyDown, ...rest } : HeaderLogoProps) {
 	const { key } = useLocation()
 	const navigate = useNavigate()
 
-    const onBack = () => {
-        if (key !== "default")  navigate(-1)
-        else navigate("/", { replace : true })
+	const handleAction = () => {
+
+		if (key !== "default") navigate({ pathname : "/" }, { replace : true })
+		else navigate({ pathname : "/" }, { replace : true })		
+	}
+
+    const handleClick = (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+		onClick?.(e)
+
+		handleAction()
     }
 
+	const handleKeyDown = (e : React.KeyboardEvent<HTMLDivElement>) => {
+		onKeyDown?.(e)
+
+		if (e.key === "Enter") {
+			handleAction()
+		}
+	}
+
 	return (
-		<div className="flex items-center text-root-fg gap-2 cursor-pointer" onClick={onBack}>
+		<div className={twMerge("flex items-center text-root-fg gap-2 cursor-pointer", className)} onClick={handleClick} onKeyDown={handleKeyDown} {...rest}>
 			<Logo className="w-11 h-11 aspect-square" />
 
 			<h1 className="font-black text-4xl">
@@ -205,13 +224,23 @@ export function AppSidebar({ posY, onClick, isToggled } : AppSidebarProps) {
 }
 
 
-export function AppBurger({ onClick, isToggled } : AppBurgerProps) {
-    const handleOnClick = () => {
-        onClick?.()
+export function AppBurger({ onClick, onKeyDown, isToggled, style, className, onAction, ...rest } : AppBurgerProps) {
+    const handleClick = (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+        onClick?.(e)
+		
+		onAction?.(e)
     }
 
+	const handleKeyDown = (e : React.KeyboardEvent<HTMLDivElement>) => {
+		onKeyDown?.(e)
+
+		if (e.key === "Enter") {
+			onAction?.(e)
+		}
+	}
+
     return (
-        <div style={{"--rotation" : isToggled ? "90deg" : "0deg"} as React.CSSProperties} className="flex flex-col justify-around w-12 px-1 aspect-square group h-12 transition-transform rotate-(--rotation)" onClick={handleOnClick}>
+        <div style={{"--rotation" : isToggled ? "90deg" : "0deg", ...style} as React.CSSProperties} className={twMerge("flex flex-col justify-around w-12 px-1 aspect-square group h-12 transition-transform rotate-(--rotation)", className)} onClick={handleClick} onKeyDown={handleKeyDown} {...rest}>
             {Array.from({ length : 3 }).map((_, index) => (
                 <div style={{"--y" : index == 0 ? "-100%" : index == 2 ? "100%" : "0"} as React.CSSProperties} key={index} className="p-0.5 bg-root-fg rounded-2xl transition-transform group-hover:translate-y-(--y)" />
             ))}
