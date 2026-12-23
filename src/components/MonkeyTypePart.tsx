@@ -7,13 +7,15 @@ import type { BaseComponentProps } from "@/lib/BaseComponentProps"
 import { useEffect, useState } from "react"
 import { twMerge } from "tailwind-merge"
 
-export type Mode = "words" | "time"
+export type Mode = keyof typeof MODES
 export type Mode2<M extends Mode = Mode> = (typeof MODES)[M][number]
-export type Category = "average" | "fastest" | "first"
+export type Category = (typeof CATEGORIES)[number]
 
-type ByMode<T> = {
+export type ByMode<T> = {
 	[M in Mode]: Record<Mode2<M>, T>
 }
+
+export type ByMode2<M extends Mode, T> = Record<Mode2<M>, T>
 
 type DataProps = {
 	[C in Category]: ByMode<C extends "average" ? BaseTypingResultProps : TypingResultProps>
@@ -46,11 +48,11 @@ interface OptionProps<T extends string> extends BaseComponentProps {
 	onValueChange: (value: T) => void
 }
 
-const CATEGORIES : string[] = [
+const CATEGORIES = [
 	"average",
 	"fastest",
 	"first"
-]
+] as const
 
 const MODES = {
 	"words" : [
@@ -67,21 +69,8 @@ const MODES = {
 	]
 } as const
 
-const MODE = [
-	"words",
-	"time"
-] as const
-
-const MODE2 = [
-	"10",
-	"25",
-	"50",
-	"100",
-	"15",
-	"30",
-	"60",
-	"120"
-] as const
+const MODE_LIST = Object.keys(MODES) as readonly Mode[]
+const MODE2_LIST = Object.values(MODES).flat() as readonly Mode2[]
 
 const results : DataProps = resultsData as DataProps
 
@@ -101,7 +90,7 @@ export default function MonkeyTypePart() {
 			<div className="flex flex-col w-sm max-w-full gap-2">
 				<Options items={CATEGORIES} value={currentCategory} onValueChange={setCurrentCategory} />
 
-				<Options items={MODE} value={currentMode} onValueChange={changeMode} />
+				<Options items={MODE_LIST} value={currentMode} onValueChange={changeMode} />
 
 				<Options items={MODES[currentMode]} value={currentMode2} onValueChange={setCurrentMode2} />
 			</div>
@@ -140,8 +129,8 @@ function Card({ date, wpm, rawWpm, accuracy, mode, mode2, category, overrideClas
 
 	useEffect(() => {
 		setCategoryIndex(CATEGORIES.indexOf(category ?? ""))
-		setModeIndex(MODE.indexOf(mode ?? "time"))
-		setMode2Index(MODE2.indexOf(mode2 ?? "15"))
+		setModeIndex(MODE_LIST.indexOf(mode ?? "time"))
+		setMode2Index(MODE2_LIST.indexOf(mode2 ?? "15"))
 	}, [category, mode, mode2])
 
 	return (
@@ -165,11 +154,11 @@ function Card({ date, wpm, rawWpm, accuracy, mode, mode2, category, overrideClas
 
 				<div className="relative text-xl">
 					<p className="opacity-0 pointer-events-none">
-						{MODE.reduce((a, b) => a.length >= b.length ? a : b)}
+						{MODE_LIST.reduce((a, b) => a.length >= b.length ? a : b)}
 					</p>
 
 					<div style={{"--y" : `${modeIndex * -100}%`} as React.CSSProperties} className="absolute top-0 left-0 w-full h-full flex flex-col items-center translate-y-(--y) transition-transform duration-1000">
-						{MODE.map((name) => (
+						{MODE_LIST.map((name) => (
 							<div key={name}>
 								{name}
 							</div>
@@ -179,11 +168,11 @@ function Card({ date, wpm, rawWpm, accuracy, mode, mode2, category, overrideClas
 
 				<div className="relative text-xl">
 					<p className="opacity-0 pointer-events-none">
-						{MODE2.reduce((a, b) => a.length >= b.length ? a : b)}
+						{MODE2_LIST.reduce((a, b) => a.length >= b.length ? a : b)}
 					</p>
 
 					<div style={{"--y" : `${mode2Index * -100}%`} as React.CSSProperties} className="absolute top-0 left-0 w-full h-full flex flex-col items-center translate-y-(--y) transition-transform duration-1000">
-						{MODE2.map((name) => (
+						{MODE2_LIST.map((name) => (
 							<div key={name}>
 								{name}
 							</div>

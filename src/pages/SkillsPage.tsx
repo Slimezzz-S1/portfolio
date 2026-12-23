@@ -8,6 +8,7 @@
 import WIPPage from "./WIPPage"
 // import image from "@/assets/gallery/zyl/Zyl.png"
 import HeroSection from "@/sections/skills/HeroSection"
+import MonkeyTypeDetailed from "@/components/MonkeyTypeDetailed"
 
 export default function SkillsPage() {
 	return (
@@ -29,6 +30,8 @@ export default function SkillsPage() {
 
 
 			<section className="p-4 xs:p-4 xsm:p-6 sm:p-8">
+                <MonkeyTypeDetailed />
+                
 				<WIPPage />
 			</section>
 

@@ -83,7 +83,7 @@ export default function HeroSection() {
 			
 				<img src={image} alt="" className="absolute bottom-0 left-0 w-full h-fit z-10 object-contain pointer-events-none" />
 
-				<div className="absolute bottom-[-10%] left-0 w-full h-1/2 bg-root-bg z-9 rotate-z-[-6deg]" />
+				<div className="absolute bottom-[-10%] left-0 w-full h-1/2 bg-root-bg z-9 rotate-z-[-8deg]" />
 
 				<div className="absolute bottom-0 left-0 w-full h-fit translate-x-[10%]">
 					<div
