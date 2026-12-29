@@ -79,10 +79,10 @@ export function PageHeaderNav({navList, onClick, className, style, overrideClass
 			{nav.map((item, index) => (
 				<div
 					key={index}
-					className="relative text-xl cursor-pointer px-3 min-w-[3em] h-full flex after:absolute after:-bottom-2 after:left-2 after:right-2 after:h-0.5 after:bg-white after:transition-all hover:after:left-0 hover:after:right-0"
+					className="relative text-xl cursor-pointer px-3 pb-2 min-w-[3em] h-full flex after:absolute after:bottom-1.5 after:left-2 after:right-2 after:h-0.5 after:bg-white after:transition-all hover:after:left-0 hover:after:right-0"
 					onClick={(e) => handleClick(e, item)}
 				>
-					<div className="self-center text-center w-full z-2">
+					<div className="self-center text-center w-full z-2 font-bold">
 						{item.name}
 					</div>
 				</div>

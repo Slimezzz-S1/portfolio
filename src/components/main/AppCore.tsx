@@ -55,10 +55,8 @@ export function AppLayout() {
 
 function WorkInProgressBadge() {
 	return (
-		<div className="relative rounded-lg overflow-hidden flex items-center justify-center min-w-24 z-1 bg-root-bg">
-			{/* <div className="absolute top-0 left-0 w-full h-full -z-1 bg-rainbow-gradient animate-rainbow" /> */}
-
-			<p className="text-center text-lg">
+		<div className="group relative rounded-lg overflow-hidden flex items-center justify-center min-w-24 z-1 bg-root-bg hover:bg-root-fg transition-colors">
+			<p className="text-center text-lg group-hover:text-root-bg transition-colors">
 				WIP
 			</p>
 		</div>
@@ -93,29 +91,6 @@ export function AppHeader() {
 	}, [isSidebarToggled])
 
 	useEffect(() => {
-		if (isSidebarToggled) {
-			setIsSidebarToggledOnce(true)
-
-			return
-		}
-
-		const onScroll = () => {
-			if (window.scrollY > 100) {
-				setIsDetached(true)
-			} else {
-				setIsDetached(false)
-			}
-			return
-		}
-
-		document.addEventListener("scroll", onScroll)
-
-		return () => {
-			document.removeEventListener("scroll", onScroll)
-		}
-	}, [isSidebarToggled])
-
-	useEffect(() => {
 		if (!rootRef.current) return
 		
 		setCurrentEmptyHeight(rootRef.current.getBoundingClientRect().height)
@@ -126,12 +101,12 @@ export function AppHeader() {
         <div ref={spacerRef} style={{"--height" : currentEmptyHeight + "px"} as React.CSSProperties} className="h-(--height)" />
 
         <div ref={rootRef} className={"fixed top-0 left-0 z-100 w-full transition-[padding] " + (isDetached ? "p-8 pb-0" : "p-0")}>
-            <header className={"relative px-6 py-4 flex justify-between transition-all mx-auto max-w-full overflow-hidden " + (isDetached ? "rounded-lg bg-header/90 w-7xl" : "bg-header/50 w-full")}>
+            <header className={"relative px-4 py-3 flex justify-between transition-all mx-auto max-w-full overflow-hidden " + (isDetached ? "rounded-lg bg-header/90 w-hd py-4" : "bg-header/50 w-full")}>
 				<div className={"absolute top-0 left-0 w-full h-full bg-rainbow-gradient animate-rainbow transition-opacity " + (isDetached ? "opacity-75" : "opacity-5")} />
 
                 <HeaderLogo tabIndex={0} className="z-10" />
 
-                <div className="p-[inherit] hidden lg:flex justify-center pointer-events-none">
+                <div className="absolute top-0 left-0 w-full h-full p-[inherit] hidden lg:flex justify-center pointer-events-none">
                 	<PageHeaderNav className="pointer-events-auto" />
 				</div>
 
