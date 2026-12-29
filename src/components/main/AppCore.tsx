@@ -55,42 +55,56 @@ export function AppLayout() {
 
 function WorkInProgressBadge() {
 	return (
-		<div className="relative">
-			<div className="absolute top-0 left-0 w-full h-full -z-1 bg-rainbow-gradient animate-rainbow" />
+		<div className="relative rounded-lg overflow-hidden flex items-center justify-center min-w-24 z-1 bg-root-bg">
+			{/* <div className="absolute top-0 left-0 w-full h-full -z-1 bg-rainbow-gradient animate-rainbow" /> */}
 
 			<p className="text-center text-lg">
-				Work in progress
+				WIP
 			</p>
 		</div>
 	)
 }
 
 export function AppHeader() {
-	const [isHidden, setIsHidden] = useState<boolean>(false)
 	const [isSidebarToggled, setIsSidebarToggled] = useState<boolean>(false)
 	const rootRef = useRef<HTMLDivElement | null>(null)
 	const [currentEmptyHeight, setCurrentEmptyHeight] = useState<number>(0)
 	const [isSidebarToggledOnce, setIsSidebarToggledOnce] = useState<boolean>(false)
+	const [isDetached, setIsDetached] = useState<boolean>(false)
+	const spacerRef = useRef<HTMLDivElement | null>(null)
+
+	useEffect(() => {
+		if (isSidebarToggled || !spacerRef.current) {
+			setIsSidebarToggledOnce(true)
+
+			return
+		}
+	
+		const observer = new IntersectionObserver(
+			([entry]) => setIsDetached(!entry.isIntersecting),
+			{
+				threshold: 0
+			}
+		)
+	
+		observer.observe(spacerRef.current)
+	
+		return () => observer.disconnect()
+	}, [isSidebarToggled])
 
 	useEffect(() => {
 		if (isSidebarToggled) {
-			setIsHidden(false)
 			setIsSidebarToggledOnce(true)
 
 			return
 		}
 
-		let lastScroll : number = 0
-
 		const onScroll = () => {
-			if (window.scrollY > lastScroll) {
-				setIsHidden(true)
+			if (window.scrollY > 100) {
+				setIsDetached(true)
 			} else {
-				setIsHidden(false)
+				setIsDetached(false)
 			}
-
-			lastScroll = window.scrollY
-
 			return
 		}
 
@@ -109,19 +123,24 @@ export function AppHeader() {
 
 	return (
 		<>
-        <div style={{"--height" : currentEmptyHeight + "px"} as React.CSSProperties} className="h-(--height)" />
+        <div ref={spacerRef} style={{"--height" : currentEmptyHeight + "px"} as React.CSSProperties} className="h-(--height)" />
 
-        <div ref={rootRef} style={{"--y" : isHidden ? "-100%" : "0%"} as React.CSSProperties} className="fixed top-0 left-0 z-100 transition-transform translate-y-(--y) w-full">
-			<WorkInProgressBadge />
+        <div ref={rootRef} className={"fixed top-0 left-0 z-100 w-full transition-[padding] " + (isDetached ? "p-8 pb-0" : "p-0")}>
+            <header className={"relative px-6 py-4 flex justify-between transition-all mx-auto max-w-full overflow-hidden " + (isDetached ? "rounded-lg bg-header/90 w-7xl" : "bg-header/50 w-full")}>
+				<div className={"absolute top-0 left-0 w-full h-full bg-rainbow-gradient animate-rainbow transition-opacity " + (isDetached ? "opacity-75" : "opacity-5")} />
 
-            <header className="relative bg-root-bg border-b-2 px-6 py-3 flex justify-between">
-                <HeaderLogo tabIndex={0} />
+                <HeaderLogo tabIndex={0} className="z-10" />
 
-                <div className="absolute top-0 left-0 w-full h-full p-[inherit] hidden lg:flex justify-center pointer-events-none">
-                    <PageHeaderNav className="pointer-events-auto" />
-                </div>
+                <div className="p-[inherit] hidden lg:flex justify-center pointer-events-none">
+                	<PageHeaderNav className="pointer-events-auto" />
+				</div>
 
-                <AppBurger onAction={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} tabIndex={0} />
+				<div className="flex gap-4">
+					<WorkInProgressBadge />
+
+					<AppBurger className="lg:hidden" onAction={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} tabIndex={0} />
+				</div>
+
             </header>
         </div>
 

@@ -38,6 +38,8 @@
 	--color-rainbow-indigo: #6366f1;
 	--color-rainbow-violet: #a855f7;
 
+	--color-header: var(--root-bg);
+
 	--animate-rainbow: rainbow 5s linear infinite;
 	--animate-spin-icon: spin 2.5s linear infinite;
 	--animate-bob: bob 2.5s ease infinite alternate;
@@ -45,6 +47,8 @@
 	--breakpoint-2xs: 20rem;
 	--breakpoint-xs: 23.75rem;
 	--breakpoint-xsm: 30rem;
+	--breakpoint-hd: 90rem;
+	--container-hd: 90rem;
 }
 
 @custom-variant interact {

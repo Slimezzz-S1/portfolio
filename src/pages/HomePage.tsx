@@ -13,7 +13,7 @@ import TextCarousel from "@/components/TextCarousel"
 export default function HomePage() {
 	return (
 		<>
-		<section className="md:max-w-3xl lg:max-w-7xl w-full mx-auto xl:border-x-3 xl:border-dashed xl:border-x-root-fg/50">
+		<section className="md:max-w-3xl lg:max-w-hd w-full mx-auto">
 			<div id="home">
 				<HeroSection />
 			</div>
