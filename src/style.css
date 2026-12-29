@@ -143,27 +143,19 @@ body {
 
 @keyframes spin {
 	to {
-			transform: rotate(360deg);
-	}
-}
-
-@keyframes z-slide {
-	from {
-			transform: translateZ(0);
-	} to {
-			transform: translateZ(var(0));
+		transform: rotate(360deg);
 	}
 }
 
 @keyframes bob {
 	to {
-			transform: translateY(var(--y));
+		transform: translateY(var(--y));
 	}
 }
 
 @keyframes rainbow {
 	to {
-			background-position: 200% 0%;
+		background-position: 200% 0%;
 	}
 }
 

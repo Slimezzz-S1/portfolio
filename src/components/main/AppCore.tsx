@@ -53,6 +53,17 @@ export function AppLayout() {
     )
 }
 
+function WorkInProgressBadge() {
+	return (
+		<div className="relative">
+			<div className="absolute top-0 left-0 w-full h-full -z-1 bg-rainbow-gradient animate-rainbow" />
+
+			<p className="text-center text-lg">
+				Work in progress
+			</p>
+		</div>
+	)
+}
 
 export function AppHeader() {
 	const [isHidden, setIsHidden] = useState<boolean>(false)
@@ -101,13 +112,7 @@ export function AppHeader() {
         <div style={{"--height" : currentEmptyHeight + "px"} as React.CSSProperties} className="h-(--height)" />
 
         <div ref={rootRef} style={{"--y" : isHidden ? "-100%" : "0%"} as React.CSSProperties} className="fixed top-0 left-0 z-100 transition-transform translate-y-(--y) w-full">
-            <div className="relative">
-                <div className="absolute top-0 left-0 w-full h-full -z-1 bg-rainbow-gradient animate-rainbow" />
-
-                <p className="text-center text-lg">
-                    Work in progress
-                </p>
-            </div>
+			<WorkInProgressBadge />
 
             <header className="relative bg-root-bg border-b-2 px-6 py-3 flex justify-between">
                 <HeaderLogo tabIndex={0} />

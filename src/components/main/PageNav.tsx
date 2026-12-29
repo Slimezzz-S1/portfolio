@@ -64,30 +64,27 @@ export function PageHeaderNav({navList, onClick, className, style, overrideClass
 	const page = usePage()
 	const nav = page?.nav ?? (navList ?? [])
 
+	const handleClick = (e : React.MouseEvent<HTMLDivElement | MouseEvent>, item : NavProps) => {
+		e.preventDefault()
+
+		onClick?.()
+
+		if (!document.querySelector("#" + item.idElement)) return
+
+		document.querySelector("#" + item.idElement)?.scrollIntoView(item.options ?? { behavior : "smooth", block : "center" })		
+	}
+
 	return (
 		<nav style={style} className={overrideClassName ? className : twMerge("flex gap-4", className)} {...rest}>
 			{nav.map((item, index) => (
 				<div
 					key={index}
-					className="group relative text-xl cursor-pointer px-1 hover:px-3 transition-all min-w-[3em] h-full flex overflow-hidden"
-					onClick={(e) => {
-						e.preventDefault()
-
-						onClick?.()
-
-						if (!document.querySelector("#" + item.idElement)) return
-
-						document.querySelector("#" + item.idElement)?.scrollIntoView(item.options ?? { behavior : "smooth", block : "center" })
-					}}
+					className="relative text-xl cursor-pointer px-3 min-w-[3em] h-full flex after:absolute after:bottom-0 after:left-2 after:right-2 after:h-0.5 after:bg-white after:transition-all hover:after:left-0 hover:after:right-0"
+					onClick={(e) => handleClick(e, item)}
 				>
 					<div className="self-center text-center w-full z-2">
 						{item.name}
 					</div>
-
-
-					<div className="absolute bottom-0 left-0 w-full h-0.5 bg-white" />
-
-					<div className="absolute top-0 left-0 w-full h-full bg-linear-to-t from-root-fg/50 to-transparent to-70% z-0 translate-y-1/3 group-hover:translate-y-0 transition-transform pointer-events-none" />
 				</div>
 			))}
 		</nav>
