@@ -9,6 +9,7 @@ import { twMerge } from "tailwind-merge"
 
 export type Mode = keyof typeof MODES
 export type Mode2<M extends Mode = Mode> = (typeof MODES)[M][number]
+export type Mode2Only = (typeof MODE2_LIST)[number]
 export type Category = (typeof CATEGORIES)[number]
 
 export type ByMode<T> = {

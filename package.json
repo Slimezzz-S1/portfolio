@@ -13,8 +13,6 @@
 	"type": "module",
 	"scripts": {
 		"build": "tsc -b && vite build && pnpm run dist-size",
-		"meow": "pnpm run build && vite preview",
-		"predeploy": "pnpm run build",
 		"deploy": "pnpm run build && gh-pages -d dist",
 		"dev": "vite",
 		"dist-size": "powershell -NoProfile -Command \"'{0:N2} MB' -f ((Get-ChildItem './dist' -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1MB)\"",

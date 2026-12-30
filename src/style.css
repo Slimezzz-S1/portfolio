@@ -5,6 +5,7 @@
 		--accent: rgb(43, 182, 61);
 		--light-accent: rgb(34, 235, 158);
 		--root-bg: #111;
+		--el-bg: #181818;
 		--root-fg: white;
 		--hatch-pattern: repeating-linear-gradient(
 				45deg,
@@ -27,6 +28,7 @@
 	--color-light-accent : var(--light-accent);
 	--color-root-bg: var(--root-bg);
 	--color-root-fg: var(--root-fg);
+	--color-el-bg: var(--el-bg);
 
 	--background-image-hatch: var(--hatch-pattern);
 
