@@ -1,25 +1,21 @@
 // COMPONENTS
-import { useEffect, useRef, useState, type RefObject } from "react"
+import { useEffect, useState, type RefObject } from "react"
 
-export default function useIntersectionObserver(ref : RefObject<Element | null>, options : IntersectionObserverInit  = {threshold : 0}) {
-	const observerRef = useRef<IntersectionObserver>(null)
+export default function useIntersectionObserver(ref : RefObject<Element | null>, { threshold = 0, root = null, rootMargin = "0px" } : IntersectionObserverInit = {}) {
 	const [isOnScreen, setIsOnScreen] = useState<boolean>(false)
 
 	useEffect(() => {
-		observerRef.current = new IntersectionObserver(([entry]) => {
-			setIsOnScreen(entry.isIntersecting)
-		}, options)
-	}, [])
+		const element = ref.current
+		if (!element) return
 
-	useEffect(() => {
-		if (!ref.current) return
+		const observer = new IntersectionObserver((entries) => {
+			setIsOnScreen(entries[entries.length - 1].isIntersecting)
+		}, { threshold, root, rootMargin })
 
-		observerRef.current?.observe(ref.current)
+		observer.observe(element)
 
-		return () => {
-			observerRef.current?.disconnect()
-		}
-	}, [ref])
+		return () => observer.disconnect()
+	}, [ref, threshold, root, rootMargin])
 
 	return isOnScreen
 }

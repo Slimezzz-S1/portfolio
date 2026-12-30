@@ -22,8 +22,11 @@ interface AppBurgerProps extends BaseComponentProps {
 
 interface AppSidebarProps {
 	posY : number
-	onClick? : () => void
+	isDetached : boolean
+	onNavClick? : (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => void
+	onCloseClick? : (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => void
 	isToggled? : boolean
+	onTransition? : (isTransitioning : boolean) => void
 }
 
 
@@ -55,7 +58,7 @@ export function AppLayout() {
 
 function WorkInProgressBadge() {
 	return (
-		<div className="group relative rounded-lg overflow-hidden flex items-center justify-center min-w-24 z-1 bg-root-bg hover:bg-root-fg transition-colors">
+		<div className="group relative rounded-lg overflow-hidden hidden xsm:flex items-center justify-center xsm:w-24 w-26 z-1 bg-root-bg hover:bg-root-fg transition-colors">
 			<p className="text-center text-lg group-hover:text-root-bg transition-colors">
 				WIP
 			</p>
@@ -64,12 +67,13 @@ function WorkInProgressBadge() {
 }
 
 export function AppHeader() {
-	const [isSidebarToggled, setIsSidebarToggled] = useState<boolean>(false)
-	const rootRef = useRef<HTMLDivElement | null>(null)
-	const [currentEmptyHeight, setCurrentEmptyHeight] = useState<number>(0)
-	const [isSidebarToggledOnce, setIsSidebarToggledOnce] = useState<boolean>(false)
 	const [isDetached, setIsDetached] = useState<boolean>(false)
+	const [currentEmptyHeight, setCurrentEmptyHeight] = useState<number>(0)
+	const rootRef = useRef<HTMLDivElement | null>(null)
 	const spacerRef = useRef<HTMLDivElement | null>(null)
+	const [isSidebarToggled, setIsSidebarToggled] = useState<boolean>(false)
+	const [isSidebarToggledOnce, setIsSidebarToggledOnce] = useState<boolean>(false)
+	const [isBurgerUnclickable, setIsBurgerUnclickable] = useState<boolean>(false)
 
 	useEffect(() => {
 		if (isSidebarToggled || !spacerRef.current) {
@@ -96,11 +100,23 @@ export function AppHeader() {
 		setCurrentEmptyHeight(rootRef.current.getBoundingClientRect().height)
 	}, [])
 
+	const handleSideBarCloseClick = () => {
+		setIsSidebarToggled(false)
+	}
+
+	const handleUnclickable = (isTransitioning : boolean) => {
+		setIsBurgerUnclickable(isTransitioning && !isSidebarToggled)
+	}
+
+	const handleBurgerClick = () => {
+		setIsSidebarToggled(prev => !prev)
+	}
+
 	return (
 		<>
         <div ref={spacerRef} style={{"--height" : currentEmptyHeight + "px"} as React.CSSProperties} className="h-(--height)" />
 
-        <div ref={rootRef} className={"fixed top-0 left-0 z-100 w-full transition-[padding] " + (isDetached ? "p-8 pb-0" : "p-0")}>
+        <div ref={rootRef} className={"fixed top-0 left-0 z-100 w-full transition-[padding] " + (isDetached ? "p-4 xs:p-4 xsm:p-6 sm:p-8 pb-0" : "p-0")}>
             <header className={"relative px-4 py-3 flex justify-between transition-all mx-auto max-w-full overflow-hidden " + (isDetached ? "rounded-lg bg-header/90 w-hd py-4" : "bg-header/50 w-full")}>
 				<div className={"absolute top-0 left-0 w-full h-full bg-rainbow-gradient animate-rainbow transition-opacity " + (isDetached ? "opacity-75" : "opacity-5")} />
 
@@ -113,14 +129,14 @@ export function AppHeader() {
 				<div className="flex gap-4">
 					<WorkInProgressBadge />
 
-					<AppBurger className="lg:hidden" onAction={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} tabIndex={0} />
+					<AppBurger className={"lg:hidden " + (isBurgerUnclickable && "pointer-events-none")} onAction={handleBurgerClick} tabIndex={0} />
 				</div>
 
             </header>
         </div>
 
         {isSidebarToggledOnce && (
-            <AppSidebar posY={rootRef.current?.getBoundingClientRect().height ?? 0} onClick={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} />
+            <AppSidebar posY={rootRef.current?.getBoundingClientRect().height ?? 0} onCloseClick={handleSideBarCloseClick} onNavClick={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} isDetached={isDetached} onTransition={handleUnclickable} />
         )}
 		</>
 	)
@@ -171,9 +187,10 @@ export function AppFooter() {
     )
 }
 
-export function AppSidebar({ posY, onClick, isToggled } : AppSidebarProps) {
+export function AppSidebar({ posY, onNavClick, onCloseClick, isToggled, isDetached, onTransition } : AppSidebarProps) {
 	const sidebarRef = useRef<HTMLDivElement>(null)
 	const [isHidden, setIsHidden] = useState<boolean>(true)
+	const [isTransitioning, setIsTransitioning] = useState<boolean>(false)
 
 	useEffect(() => {
 		if (!sidebarRef.current) return
@@ -186,15 +203,19 @@ export function AppSidebar({ posY, onClick, isToggled } : AppSidebarProps) {
 				ease : "outExpo",
 				onBegin : () => {
 					setIsHidden(false)
-				}
+					setIsTransitioning(true)
+				},
+				onComplete : () => setIsTransitioning(false)
 			})
 		} else {
 			animate(sidebarRef.current, {
 				x : ["0", "100%"],
 				duration : 400,
 				ease : "outExpo",
+				onBegin : () => setIsTransitioning(true),
 				onComplete : () => {
 					setIsHidden(true)
+					setIsTransitioning(false)
 				}
 			})
 		}
@@ -202,11 +223,21 @@ export function AppSidebar({ posY, onClick, isToggled } : AppSidebarProps) {
 		return
 	}, [isToggled])
 
+	useEffect(() => {
+		onTransition?.(isTransitioning)
+	}, [isTransitioning])
+
+	const handlecClickClose = (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+		onCloseClick?.(e)
+	}
+
 	return createPortal(
-		<aside ref={sidebarRef} style={{ "--y" : (posY ?? "0") + "px", "opacity" : isHidden ? "0" : "1"} as React.CSSProperties} className="fixed top-(--y) right-0 w-full md:w-1/2 lg:w-fit lg:min-w-96 h-[calc(100%-var(--y))] z-100 bg-root-bg md:border-l-3 flex flex-col justify-between p-4 opacity-(--opacity)">
-			<div />
+		<aside ref={sidebarRef} style={{ "--y" : (posY ?? "0") + "px", "opacity" : isHidden ? "0" : "1"} as React.CSSProperties} className={"fixed top-0 right-0 w-4/5 md:w-1/2 lg:w-fit lg:min-w-96 h-screen z-100 bg-root-bg md:border-l-3 flex flex-col justify-between p-4 opacity-(--opacity) " + (isTransitioning || isHidden && "pointer-events-none")}>
+			<div className={"flex justify-end " + (isDetached ? "p-4 xs:p-4 xsm:p-6 sm:p-8 pb-0" : "p-0")}>
+				<AppBurger onClick={handlecClickClose} isToggled={true} />
+			</div>
 			
-			<AppNav onClick={onClick} />
+			<AppNav onClick={onNavClick} />
 
 			<div className="flex justify-between items-center border-t-2  py-2">
 				<h2 className="text-2xl font-bold">

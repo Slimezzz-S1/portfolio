@@ -1,18 +1,37 @@
 // COMPONENTS
-import { useMemo, type RefCallback, type Ref } from "react"
+import { useCallback, type RefCallback, type Ref, type RefObject } from "react"
 
 export default function useMergedRefs<T>(refs: (Ref<T> | undefined)[]): RefCallback<T> {
-	return useMemo(() => {
-		return (node: T | null) => {
-			refs.forEach((ref) => {
-				if (!ref) return
+    return useCallback((node: T | null) => {
+        const cleanups = refs.map((ref) => {
+            if (typeof ref === "function") {
+                return ref(node)
+            }
 
-				if (typeof ref === "function") {
-					ref(node)
-				} else {
-					(ref as React.RefObject<T | null>).current = node
-				}
-			})
-		}
-	}, refs)
+            if (ref) {
+                const objectRef = ref as RefObject<T | null>
+                objectRef.current = node
+            }
+
+            return undefined
+        })
+
+        return () => {
+            cleanups.forEach((cleanup, i) => {
+                if (typeof cleanup === "function") {
+                    cleanup()
+                    return
+                }
+
+                const ref = refs[i]
+
+                if (typeof ref === "function") {
+                    ref(null)
+                } else if (ref) {
+                    const objectRef = ref as RefObject<T | null>
+                    objectRef.current = null
+                }
+            })
+        }
+    }, refs)
 }

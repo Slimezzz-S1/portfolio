@@ -7,6 +7,30 @@ import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import { useEffect, useRef, useState } from "react"
 import { animate } from "animejs"
 
+interface BuiltWithStackProps {
+	name : string
+	href : string
+}
+
+const builtWithData = [
+	{
+		name : "React",
+		href : "https://react.dev"
+	},
+	{
+		name : "TypeScript",
+		href : "https://www.typescriptlang.org/"
+	},
+	{
+		name : "Tailwind",
+		href : "https://tailwindcss.com/"
+	},
+	{
+		name : "Anime.js",
+		href : "https://animejs.com/"
+	}
+] as const satisfies BuiltWithStackProps[]
+
 export default function BuiltWithSection() {
 	const sectRef = useRef<HTMLDivElement | null>(null)
 	const titleRef = useRef<HTMLDivElement | null>(null)
@@ -41,9 +65,9 @@ export default function BuiltWithSection() {
 					</h1>
 
 					<div className="font-mono flex justify-between w-full">
-						{["React", "+", "Typescript", "+", "Tailwind", "+", "Anime.js"].map((item, index) => (
-							<p style={{"--opacity-small" : item === "+" ? "0" : "100"} as React.CSSProperties} key={index} className="opacity-(--opacity-small) sm:opacity-100">
-								{item}
+						{builtWithData.flatMap((item, i) => i === 0 ? [item] : [{ name : "+", href : "" }, item]).map((item, index) => (
+							<p style={{"--opacity-small" : item.name as string === "+" ? "0" : "100"} as React.CSSProperties} key={index} className="opacity-(--opacity-small) sm:opacity-100">
+								{item.name}
 							</p>
 						))}
 					</div>

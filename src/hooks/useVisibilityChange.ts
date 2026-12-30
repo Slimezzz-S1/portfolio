@@ -13,11 +13,7 @@ export default function useVisibilityChange() {
 
 		document.addEventListener("visibilitychange", handleVisibilityChange)
 
-		return () => {
-			document.removeEventListener("visibilitychange", handleVisibilityChange)
-
-			return
-		}
+		return () => document.removeEventListener("visibilitychange", handleVisibilityChange)
 	}, [])
 
 	return isVisible

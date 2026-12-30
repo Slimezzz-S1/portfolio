@@ -99,7 +99,7 @@ export default function HeroSection() {
 	}
 
 	return (
-		<section ref={sectRef} className="p-4 xs:p-4 xsm:p-6 sm:p-8 flex flex-col-reverse lg:flex-row justify-around gap-4 lg:items-center min-h-[calc(100dvh-110px)]">
+		<section ref={sectRef} className="p-4 xs:p-4 xsm:p-6 sm:p-8 flex flex-col-reverse lg:flex-row justify-around gap-4 lg:items-center min-h-[calc(100svh-110px)]">
 			<div style={{"transform" : "translateX(-100vw)"} as React.CSSProperties} ref={textRef} className="flex flex-col gap-2 lg:flex-1 lg:w-1/2">
 				<p className="text-xl">
 					Hi, I'm

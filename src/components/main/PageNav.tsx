@@ -15,7 +15,6 @@ export interface NavProps {
 
 interface PageNavProps extends BaseComponentProps {
 	navList? : NavProps[]
-	onClick? : () => void
 }
 
 function NavBig({ name, Icon, idElement, summary, options, onClick } : Omit<NavProps, "element">) {
@@ -64,10 +63,10 @@ export function PageHeaderNav({navList, onClick, className, style, overrideClass
 	const page = usePage()
 	const nav = page?.nav ?? (navList ?? [])
 
-	const handleClick = (e : React.MouseEvent<HTMLDivElement | MouseEvent>, item : NavProps) => {
+	const handleClick = (e : React.MouseEvent<HTMLDivElement, MouseEvent>, item : NavProps) => {
 		e.preventDefault()
 
-		onClick?.()
+		onClick?.(e)
 
 		if (!document.querySelector("#" + item.idElement)) return
 
