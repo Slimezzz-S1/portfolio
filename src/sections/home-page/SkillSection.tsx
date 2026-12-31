@@ -5,7 +5,6 @@ import { languagesData, toolsData, appsData } from "@data/sections"
 import Button from "@/components/Button"
 import type { textDirection } from "@/components/main/Section"
 import type { BaseComponentProps } from "@/lib/BaseComponentProps"
-import { SectionTitle } from "@/components/main/Section"
 import { useNavigate } from "react-router"
 import { twMerge } from "tailwind-merge"
 import MonkeyTypeDetailed from "@/components/MonkeyTypeDetailed"
@@ -171,9 +170,9 @@ export default function SkillSection() {
 
 	return (
 		<section className="p-4 xs:p-4 xsm:p-6 sm:p-8 flex flex-col gap-4 items-stretch">
-			<SectionTitle text="Skills" direction="end" />
 
 			<SkillPartTitle text="Typing" subText="fastest" />
+
 			<MonkeyTypeDetailed />
 
 			<div className="flex flex-col lg:flex-row gap-16">
