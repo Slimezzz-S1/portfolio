@@ -8,7 +8,6 @@ import ProjectSection from "@/sections/home-page/ProjectSection"
 import GallerySection from "@/sections/home-page/GallerySection"
 import EpicSection from "@/sections/home-page/EpicSection"
 import SkillSection from "@/sections/home-page/SkillSection"
-import TextCarousel from "@/components/TextCarousel"
 
 export default function HomePage() {
 	return (
@@ -25,8 +24,6 @@ export default function HomePage() {
 			<div id="about">
 				<AboutMeSection />
 			</div>
-
-			<TextCarousel texts={["TypeScript", "JavaScript", "Python", "Lua"]} />
 
 			<div id="skill">
 				<SkillSection />

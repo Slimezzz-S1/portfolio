@@ -2,13 +2,13 @@
 import { languagesData, toolsData, appsData } from "@data/sections"
 
 // COMPONENTS
-import MonkeyTypePart from "@/components/MonkeyTypePart"
 import Button from "@/components/Button"
 import type { textDirection } from "@/components/main/Section"
 import type { BaseComponentProps } from "@/lib/BaseComponentProps"
 import { SectionTitle } from "@/components/main/Section"
 import { useNavigate } from "react-router"
 import { twMerge } from "tailwind-merge"
+import MonkeyTypeDetailed from "@/components/MonkeyTypeDetailed"
 
 export interface ItemProps {    
 	name : string
@@ -37,6 +37,7 @@ interface SkillPartProps {
 }
 
 interface SkillPartTitleProps extends BaseComponentProps {
+	subText? : string
 	text : string
 	direction? : textDirection
 }
@@ -54,7 +55,7 @@ export type TypingMode = TypingTimeMode | TypingWordsMode
 
 export function ItemIcon({ name, Icon, color, descriptions, className, style, onClick, overrideClassName = false, overrideStyle = false } : ItemComponentProps) {
 	return (
-		<div style={overrideStyle ? style : {...{"--color" : color} as React.CSSProperties, ...style}} title={descriptions?.toString() ?? name} onClick={onClick} className={overrideClassName ? className : twMerge("w-20 h-20 border rounded-2xl p-3 hover:border-(--color) hover:text-(--color) hover:scale-105 transition-all", className)}>
+		<div style={overrideStyle ? style : {...{"--color" : color} as React.CSSProperties, ...style}} title={descriptions?.toString() ?? name} onClick={onClick} className={overrideClassName ? className : twMerge("w-20 h-20 border-2 rounded-2xl p-3 hover:border-(--color) hover:text-(--color) hover:scale-105 transition-all", className)}>
 			<Icon className="w-full h-full" />
 		</div>
 	)
@@ -153,11 +154,11 @@ function SkillPart({ title, items, titleDirection = "start" } : SkillPartProps) 
 	)
 }
 
-function SkillPartTitle({text, className, style, overrideClassName = false, direction = "start", ...rest} : Omit<SkillPartTitleProps, "overrideStyle">) {
+function SkillPartTitle({text, subText, className, style, overrideClassName = false, direction = "start", ...rest} : Omit<SkillPartTitleProps, "overrideStyle">) {
 	return (
 		<div style={style} className={overrideClassName ? className : twMerge("m-4", className)} {...rest}>
 			<h2 className={"text-5xl font-bold mb-4" + " " + (direction === "end" ? "text-end" : direction === "center" ? "text-center" : "text-start")}>
-				{text}
+				{text} <span className="text-lg opacity-50 font-normal" >{subText}</span>
 			</h2>
 
 			<div className={"w-full h-1" + " " + (direction === "end" ? "bg-linear-270 from-root-fg to-root-bg" : direction === "center" ? "bg-linear-90 from-root-bg via-root-fg to-root-bg" : "bg-linear-90 from-root-fg to-root-bg")} />
@@ -172,18 +173,31 @@ export default function SkillSection() {
 		<section className="p-4 xs:p-4 xsm:p-6 sm:p-8 flex flex-col gap-4 items-stretch">
 			<SectionTitle text="Skills" direction="end" />
 
-			<div>
-				<SkillPartTitle text="Typing" />
+			<SkillPartTitle text="Typing" subText="fastest" />
+			<MonkeyTypeDetailed />
 
-				<MonkeyTypePart />
+			<div className="flex flex-col lg:flex-row gap-16">
+				<div className="flex-1 w-full lg:w-1/2 flex flex-col justify-center items-start">
+					<h1 className="text-7xl font-black">
+						What I use
+					</h1>
+
+					<p>
+						Tech stacks and apps I've used throughout years of learning web development, animation, and video editing
+					</p>
+				</div>
+
+				<div className="flex flex-col items-center gap-8 flex-1 w-full lg:w-1/2">
+					<div className="grid grid-cols-[repeat(auto-fit,minmax(5rem,1fr))] gap-2 w-full">
+						<ItemIcons items={languages} />
+						<ItemIcons items={tools} />
+						<ItemIcons items={apps} />
+					</div>
+				</div>
 			</div>
 
 			<div className="flex flex-col gap-4">
-				<SkillPart title="Languages" items={languages} titleDirection="start" />
-
 				<SkillPart title="Tools" items={tools} titleDirection="center" />
-
-				<SkillPart title="Apps" items={apps} titleDirection="end" />
 			</div>
 
 			<Button text="More" className="self-center w-90 max-w-full" onClick={() => navigate("/skills")} />

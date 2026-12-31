@@ -87,7 +87,7 @@ export default function MonkeyTypePart() {
 	}
 
 	return (
-		<div className="flex flex-col-reverse items-center gap-4">
+		<div className="flex flex-col-reverse lg:flex-row-reverse border items-center gap-4">
 			<div className="flex flex-col w-sm max-w-full gap-2">
 				<Options items={CATEGORIES} value={currentCategory} onValueChange={setCurrentCategory} />
 

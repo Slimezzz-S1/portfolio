@@ -56,7 +56,7 @@ export default function AboutMeSection() {
 				<div className="flex-1 relative overflow-hidden">
 					<img ref={imageRef} style={{"transform" : "translateX(100%)"} as React.CSSProperties} src={image} alt="" className="object-cover rounded-2xl w-full h-full" />
 
-					<div className="absolute top-0 left-0 w-full h-full bg-linear-0 md:-bg-linear-90 from-root-bg to-transparent z-10" />
+					<div className="absolute top-0 left-0 w-full h-full bg-linear-0 md:-bg-linear-90 from-root-bg to-transparent to-60% z-10" />
 				</div>
 
 				<div className="flex-1 flex flex-col justify-center gap-4">
