@@ -117,8 +117,8 @@ export function AppHeader() {
         <div ref={spacerRef} style={{"--height" : currentEmptyHeight + "px"} as React.CSSProperties} className="h-(--height)" />
 
         <div ref={rootRef} className={"fixed top-0 left-0 z-100 w-full transition-[padding] " + (isDetached ? "p-4 xs:p-4 xsm:p-6 sm:p-8 pb-0" : "p-0")}>
-            <header className={"relative px-4 py-3 flex justify-between transition-all mx-auto max-w-full overflow-hidden " + (isDetached ? "rounded-lg bg-header/90 w-hd py-4" : "bg-header/50 w-full")}>
-				<div className={"absolute top-0 left-0 w-full h-full bg-rainbow-gradient animate-rainbow transition-opacity " + (isDetached ? "opacity-75" : "opacity-5")} />
+            <header className={"relative px-4 py-3 flex justify-between transition-all mx-auto max-w-full overflow-hidden backdrop-blur-lg " + (isDetached ? "rounded-2xl bg-header/0 w-hd py-4" : "bg-header/50 w-full")}>
+				<div className={"absolute top-0 left-0 w-full h-full border-rainbow-radial bg-transparent rounded-[inherit] transition-opacity " + (isDetached ? "opacity-70" : "opacity-5")} />
 
                 <HeaderLogo tabIndex={0} className="z-10" />
 
