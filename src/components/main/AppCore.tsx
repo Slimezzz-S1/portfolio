@@ -23,7 +23,7 @@ interface AppBurgerProps extends BaseComponentProps {
 interface AppSidebarProps {
 	posY : number
 	isDetached : boolean
-	onNavClick? : (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => void
+	onNavClick? : (e : React.MouseEvent<HTMLButtonElement, MouseEvent>) => void
 	onCloseClick? : (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => void
 	isToggled? : boolean
 	onTransition? : (isTransitioning : boolean) => void
@@ -58,11 +58,11 @@ export function AppLayout() {
 
 function WorkInProgressBadge() {
 	return (
-		<div className="group relative rounded-lg overflow-hidden hidden xsm:flex items-center justify-center xsm:w-24 w-26 z-1 bg-root-bg hover:bg-root-fg transition-colors">
-			<p className="text-center text-lg group-hover:text-root-bg transition-colors">
+		<button className="group relative rounded-lg overflow-hidden hidden xsm:flex items-center justify-center xsm:w-24 w-26 z-1 bg-root-fg hover:bg-root-bg text-root-bg hover:text-root-fg border-2 border-root-fg transition-colors" tabIndex={0}>
+			<p className="text-center text-lg transition-colors">
 				WIP
 			</p>
-		</div>
+		</button>
 	)
 }
 
@@ -116,9 +116,9 @@ export function AppHeader() {
 		<>
         <div ref={spacerRef} style={{"--height" : currentEmptyHeight + "px"} as React.CSSProperties} className="h-(--height)" />
 
-        <div ref={rootRef} className={"fixed top-0 left-0 z-100 w-full transition-[padding] " + (isDetached ? "p-4 xs:p-4 xsm:p-6 sm:p-8 pb-0" : "p-0")}>
-            <header className={"relative px-4 py-3 flex justify-between transition-all mx-auto max-w-full overflow-hidden backdrop-blur-lg " + (isDetached ? "rounded-2xl bg-header/0 w-hd py-4" : "bg-header/50 w-full")}>
-				<div className={"absolute top-0 left-0 w-full h-full border-rainbow-radial bg-transparent rounded-[inherit] transition-opacity " + (isDetached ? "opacity-70" : "opacity-5")} />
+        <div ref={rootRef} className={"fixed top-0 left-0 z-100 w-full transition-[padding] duration-300 " + (isDetached ? "p-4 xs:p-4 xsm:p-6 sm:p-8 pb-0" : "p-0")}>
+            <header className={"relative px-4 py-3 flex justify-between transition-all mx-auto max-w-full overflow-hidden backdrop-blur-lg duration-[inherit] " + (isDetached ? "rounded-2xl bg-header/0 w-hd py-4" : "bg-header/50 w-full")}>
+				<div className={"absolute top-0 left-0 w-full h-full border-rainbow-radial bg-transparent rounded-[inherit] transition-opacity " + (isDetached ? "opacity-100" : "opacity-5")} />
 
                 <HeaderLogo tabIndex={0} className="z-10" />
 

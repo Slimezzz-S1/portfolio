@@ -27,7 +27,7 @@ interface CardProps extends BaseComponentProps {
 
 function Card({ mode, dataByMode2, className, ...rest } : CardProps) {	
 	return (
-		<div className={twMerge("grid grid-cols-2 xl:flex gap-4 bg-el-bg rounded-xl py-4", className)} {...rest}>
+		<div className={twMerge("grid grid-cols-2 justify-items-center xl:flex xl:justify-center gap-4 bg-el-bg rounded-xl py-4", className)} {...rest}>
 			{Object.entries(dataByMode2).map(([mode2, result], index) => (
 				<div className="relative group flex-1 lg:aspect-square py-2 w-32 max-w-full flex items-center justify-center" key={index}>
 					<div className="flex flex-col items-center justify-center lg:gap-1 xl:gap-2 group-hover:opacity-0 transition-opacity">

@@ -12,7 +12,7 @@ export default function WIPPage() {
 	}
 	
 	return (
-		<section className="w-full flex flex-col items-center justify-center">
+		<section className="w-full flex flex-col items-center justify-center overflow-x-clip">
 			<div className="flex flex-col items-center gap-4 text-center border-3 p-6 rounded-2xl">
 				<h1 className="font-mono text-4xl font-bold">
 					WORK IN PROGRESS

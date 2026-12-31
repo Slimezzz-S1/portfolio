@@ -12,7 +12,7 @@ import SkillSection from "@/sections/home-page/SkillSection"
 export default function HomePage() {
 	return (
 		<>
-		<section className="md:max-w-3xl lg:max-w-hd w-full mx-auto">
+		<section className="md:max-w-3xl lg:max-w-hd w-full mx-auto overflow-x-clip">
 			<div id="home">
 				<HeroSection />
 			</div>

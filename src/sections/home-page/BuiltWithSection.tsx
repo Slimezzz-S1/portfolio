@@ -65,11 +65,28 @@ export default function BuiltWithSection() {
 					</h1>
 
 					<div className="font-mono flex justify-between w-full">
-						{builtWithData.flatMap((item, i) => i === 0 ? [item] : [{ name : "+", href : "" }, item]).map((item, index) => (
-							<p style={{"--opacity-small" : item.name as string === "+" ? "0" : "100"} as React.CSSProperties} key={index} className="opacity-(--opacity-small) sm:opacity-100">
-								{item.name}
-							</p>
-						))}
+						{builtWithData.flatMap((item, i) => i === 0 ? [item] : [{ name : "+", href : "" }, item]).map((item, index) => {
+							if (item.href.length > 0) {
+								return (
+									<a
+										style={{"--opacity-small" : item.name as string === "+" ? "0" : "100"} as React.CSSProperties}
+										key={index}
+										href={item.href}
+										className="relative opacity-(--opacity-small) sm:opacity-100 pb-1
+											after:absolute after:bottom-0 after:left-1/2 after:right-1/2 after:h-0.5 after:bg-root-fg after:transition-all
+											hover:after:left-0 hover:after:right-0 focus-visible:after:left-0 focus-visible:after:right-0"
+									>
+										{item.name}
+									</a>
+								)
+							} else {
+								return (
+									<p style={{"--opacity-small" : item.name as string === "+" ? "0" : "100"} as React.CSSProperties} key={index} className="opacity-(--opacity-small) sm:opacity-100">
+										{item.name}
+									</p>
+								)
+							}
+						})}
 					</div>
 				</div>
 			</div>
