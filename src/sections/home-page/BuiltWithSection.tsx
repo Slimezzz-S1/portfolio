@@ -6,30 +6,9 @@ import ReactIcon from "@icons/tools/react/griddy-icons--react.svg?react"
 import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import { useEffect, useRef, useState } from "react"
 import { animate } from "animejs"
+import { builtWithData } from "@/constants/data/sections"
 
-interface BuiltWithStackProps {
-	name : string
-	href : string
-}
-
-const builtWithData = [
-	{
-		name : "React",
-		href : "https://react.dev"
-	},
-	{
-		name : "TypeScript",
-		href : "https://www.typescriptlang.org/"
-	},
-	{
-		name : "Tailwind",
-		href : "https://tailwindcss.com/"
-	},
-	{
-		name : "Anime.js",
-		href : "https://animejs.com/"
-	}
-] as const satisfies BuiltWithStackProps[]
+const stacks = builtWithData
 
 export default function BuiltWithSection() {
 	const sectRef = useRef<HTMLDivElement | null>(null)
@@ -65,7 +44,7 @@ export default function BuiltWithSection() {
 					</h1>
 
 					<div className="font-mono flex justify-between w-full">
-						{builtWithData.flatMap((item, i) => i === 0 ? [item] : [{ name : "+", href : "" }, item]).map((item, index) => {
+						{stacks.flatMap((item, i) => i === 0 ? [item] : [{ name : "+", href : "" }, item]).map((item, index) => {
 							if (item.href.length > 0) {
 								return (
 									<a

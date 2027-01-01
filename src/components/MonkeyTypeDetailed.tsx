@@ -60,7 +60,6 @@ function Card({ mode, dataByMode2, className, ...rest } : CardProps) {
 						<span className="text-sub-text">
 							{result.accuracy}%
 						</span>
-
 					</div>
 				</div>
 			))}

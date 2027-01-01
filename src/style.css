@@ -1,13 +1,16 @@
 @import "tailwindcss";
 /* @custom-variant dark (&:where(.dark, .dark *)); */
 
-:root {
+:root{
 		--accent: rgb(43, 182, 61);
 		--light-accent: rgb(34, 235, 158);
+
 		--root-bg: #111;
 		--el-bg: #191919;
 		--root-fg: white;
+
 		--sub-text: #a9a9a9;
+
 		--hatch-pattern: repeating-linear-gradient(
 				45deg,
 				var(--root-fg) 0px,
@@ -27,10 +30,13 @@
 
 	--color-accent: var(--accent);
 	--color-light-accent : var(--light-accent);
+
 	--color-root-bg: var(--root-bg);
-	--color-root-fg: var(--root-fg);
 	--color-el-bg: var(--el-bg);
+	--color-root-fg: var(--root-fg);
+
 	--color-sub-text: var(--sub-text);
+	--color-header: var(--root-bg);
 
 	--background-image-hatch: var(--hatch-pattern);
 
@@ -41,8 +47,6 @@
 	--color-rainbow-blue: #3b82f6;
 	--color-rainbow-indigo: #6366f1;
 	--color-rainbow-violet: #a855f7;
-
-	--color-header: var(--root-bg);
 
 	--animate-rainbow: rainbow 5s linear infinite;
 	--animate-spin-icon: spin 2.5s linear infinite;

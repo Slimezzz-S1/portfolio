@@ -23,6 +23,7 @@ export default function Activities({ days } : ActivitiesProps) {
 			{Array.from({ length : padding }).map((_, index) => (
 				<div key={index} />
 			))}
+
 			{Object.entries(days).map(([date, count], index) => (
 				<div
 					key={index}

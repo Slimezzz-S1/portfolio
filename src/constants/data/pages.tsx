@@ -126,6 +126,6 @@ const pages : PageProps[] = [
 		path : "/skills",
 		element : <SkillsPage />
 	},
-] as const
+] as const satisfies PageProps[]
 
 export default pages

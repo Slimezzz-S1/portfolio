@@ -49,13 +49,7 @@ export default function Button({ text, overrideClassName, className, onClick, on
 	}, [isHovering])
 
 	return (
-		<button
-			className={overrideClassName ? className : twMerge("relative py-2 px-8 border sm:border-3 font-bold rounded-full group overflow-hidden max-w-sm cursor-pointer", className)}
-			onClick={handleClick}
-			onMouseEnter={handleMouseEntered}
-			onMouseLeave={handleMouseLeave}
-			{...rest}
-		>
+		<button className={overrideClassName ? className : twMerge("relative py-2 px-8 border sm:border-3 font-bold rounded-full group overflow-hidden max-w-sm cursor-pointer", className)} onClick={handleClick} onMouseEnter={handleMouseEntered} onMouseLeave={handleMouseLeave} {...rest}>
 			<span>
 				{text}
 			</span>

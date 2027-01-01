@@ -60,29 +60,22 @@ export function InteractiveCard({ children, className, overrideClassName, ref, o
 				duration: 200,
 				ease: 'out(3)',
 			})
-
 		}
 	}, [isHovering])
 
+	const handleMouseEnter = (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+		setIsHovering(true)
+		onMouseEnter?.(e)
+	}
+
+	const handleMouseLeave = (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+		setIsHovering(false)
+		onMouseLeave?.(e)
+	}
+
 	return (
-		<div
-			ref={useMergedRefs([cardRootRef, ref])}
-			onMouseEnter={(e) => {
-				setIsHovering(true)
-				onMouseEnter?.(e)
-			}}
-			onMouseLeave={(e) => {
-				setIsHovering(false)
-				onMouseLeave?.(e)
-			}}
-			className={overrideClassName ? className : twMerge("perspective-midrange w-full max-w-2xl", className)}
-			{...rest}
-		>
-			<div
-				style={{"--z" : isHovering ? "-30px" : "-1px"} as React.CSSProperties}
-				ref={cardRef}
-				className="relative w-full bg-linear-30 rounded-2xl transform-3d transition-transform duration-100 ease-out flex"
-			>
+		<div ref={useMergedRefs([cardRootRef, ref])} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} className={overrideClassName ? className : twMerge("perspective-midrange w-full max-w-2xl", className)} {...rest}>
+			<div style={{"--z" : isHovering ? "-30px" : "-1px"} as React.CSSProperties} ref={cardRef} className="relative w-full bg-linear-30 rounded-2xl transform-3d transition-transform duration-100 ease-out flex">
 				<div style={{"--z" : isHovering ? "0px" : "0"} as React.CSSProperties} className="rounded-[inherit] w-full border-4 overflow-hidden translate-z-(--z) transition-transform flex flex-col items-center justify-center">
 					{children}
 				</div>
@@ -158,29 +151,22 @@ export default function InteractiveCardStatic({ className, overrideClassName, re
 		}
 	}, [isHovering])
 
+	const handleMouseEnter = (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+		setIsHovering(true)
+		onMouseEnter?.(e)
+	}
+
+	const handleMouseLeave = (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+		setIsHovering(false)
+		onMouseLeave?.(e)
+	}
+
 	return (
-		<div
-			ref={useMergedRefs([cardRootRef, ref])}
-			onMouseEnter={(e) => {
-				setIsHovering(true)
-				onMouseEnter?.(e)
-			}}
-			onMouseLeave={(e) => {
-				setIsHovering(false)
-				onMouseLeave?.(e)
-			}}
-			className={overrideClassName ? className : twMerge("perspective-midrange w-full max-w-2xl", className)}
-		>
-			<div
-				style={{"--z" : isHovering ? "-30px" : "-1px"} as React.CSSProperties}
-				ref={cardRef}
-				className="relative w-full h-full bg-linear-30 from-blue-600 to-green-300 rounded-2xl transform-3d transition-transform duration-100 ease-out flex
-				"
-			>
+		<div ref={useMergedRefs([cardRootRef, ref])} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} className={overrideClassName ? className : twMerge("perspective-midrange w-full max-w-2xl", className)}>
+			<div style={{"--z" : isHovering ? "-30px" : "-1px"} as React.CSSProperties} ref={cardRef} className="relative w-full h-full bg-linear-30 from-blue-600 to-green-300 rounded-2xl transform-3d transition-transform duration-100 ease-out flex">
 				<div style={{"--z" : isHovering ? "-30px" : "-1px"} as React.CSSProperties} className="absolute top-0 left-0 w-full h-full rounded-[inherit] bg-green-300 transition-transform translate-z-(--z)" />
 
 				<div style={{"--z" : isHovering ? "-60px" : "-1px"} as React.CSSProperties} className="absolute top-0 left-0 w-full h-full rounded-[inherit] bg-blue-300 transition-transform translate-z-(--z)" />
-
 
 				<div style={{"--z" : isHovering ? "30px" : "0"} as React.CSSProperties} className="rounded-[inherit] w-full border-4 translate-z-(--z) transition-transform flex flex-col items-center justify-center">
 					<p className="font-bold text-xl sm:text-3xl">

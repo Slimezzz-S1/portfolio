@@ -34,7 +34,7 @@ import s11meBannerVideo from "@/assets/projects/s11me/bannerVideo.mp4"
 
 // COMPONENTS
 import type { SummaryItemProps } from "@/sections/home-page/SummarySection"
-import type { AboutMeDataProps, EpicSectionDataProps, RolesDataProps } from "./types"
+import type { AboutMeDataProps, BuiltWithStackProps, EpicSectionDataProps, RolesDataProps } from "./types"
 import type { ItemProps } from "@/sections/home-page/SkillSection"
 import type { ProjectProps } from "@/sections/home-page/ProjectSection"
 import type { TodoItemProps } from "@/sections/home-page/TodosSection"
@@ -50,7 +50,28 @@ export const rolesData : RolesDataProps = {
 	],
 	delayEachLetter : 25,
 	holdDuration : 2000
-} as const
+} as const satisfies RolesDataProps
+
+////
+//// Built With Section
+export const builtWithData = [
+	{
+		name : "React",
+		href : "https://react.dev"
+	},
+	{
+		name : "TypeScript",
+		href : "https://www.typescriptlang.org/"
+	},
+	{
+		name : "Tailwind",
+		href : "https://tailwindcss.com/"
+	},
+	{
+		name : "Anime.js",
+		href : "https://animejs.com/"
+	}
+] as const satisfies BuiltWithStackProps[]
 
 
 ////
@@ -62,7 +83,7 @@ export const epicSectionData : EpicSectionDataProps = {
 		"Developer",
 		"Video Editor"
 	]
-} as const
+} as const satisfies EpicSectionDataProps
 
 ////
 //// Summary
@@ -94,7 +115,7 @@ export const summaryItemData : SummaryItemProps[] = [
 		className : "col-span-3",
 		color : "red"
 	},
-] as const
+] as const satisfies SummaryItemProps[]
 
 
 ////
@@ -131,7 +152,7 @@ export const languagesData : ItemProps[] = [
 		Icon : LuaIcon,
 		color : "#2C2D72"
 	},
-] as const
+] as const satisfies ItemProps[]
 
 export const toolsData : ItemProps[] = [
 	{
@@ -215,7 +236,7 @@ export const toolsData : ItemProps[] = [
 			"Learning phase"
 		]
 	}
-] as const
+] as const satisfies ItemProps[]
 
 export const appsData : ItemProps[] = [
 	{
@@ -248,7 +269,7 @@ export const appsData : ItemProps[] = [
 		Icon : GodotIcon,
 		color : "#478CBF"
 	},
-] as const
+] as const satisfies ItemProps[]
 
 ////
 //// Todos
@@ -286,7 +307,7 @@ export const todoData : TodoItemProps[] = [
 		name : "Learn ASL",
 		isChecked : "halfway"
 	},
-] as const
+] as const satisfies TodoItemProps[]
 
 ////
 //// Projects
@@ -317,7 +338,7 @@ export const projectData : ProjectProps[] = [
 		url : "",
 		currentStatus : "work-in-progress"
 	},
-] as const
+] as const satisfies ProjectProps[]
 
 //// About Me
 
@@ -326,4 +347,4 @@ export const aboutMeData : AboutMeDataProps = {
 	delay : 1100,
 	delayMid : 100,
 	roles : rolesData.roles
-}
+} as const satisfies AboutMeDataProps

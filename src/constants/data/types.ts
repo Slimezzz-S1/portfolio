@@ -26,3 +26,8 @@ export interface tmp {
 	carouselText : string
 	carouselAmount : number       
 }
+
+export interface BuiltWithStackProps {
+	name : string
+	href : string
+}

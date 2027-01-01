@@ -40,9 +40,11 @@ export function AppLayout() {
                 {page.name}
             </title>
         )}
+
         {page?.description && (
             <meta name="description" content={page.description} />
         )}
+
         <AppHeader />
         
         <main className="flex min-h-[calc(100vh-170px)]">
@@ -69,10 +71,13 @@ function WorkInProgressBadge() {
 export function AppHeader() {
 	const [isDetached, setIsDetached] = useState<boolean>(false)
 	const [currentEmptyHeight, setCurrentEmptyHeight] = useState<number>(0)
+
 	const rootRef = useRef<HTMLDivElement | null>(null)
 	const spacerRef = useRef<HTMLDivElement | null>(null)
+
 	const [isSidebarToggled, setIsSidebarToggled] = useState<boolean>(false)
 	const [isSidebarToggledOnce, setIsSidebarToggledOnce] = useState<boolean>(false)
+
 	const [isBurgerUnclickable, setIsBurgerUnclickable] = useState<boolean>(false)
 
 	useEffect(() => {
@@ -149,9 +154,11 @@ function HeaderLogo({ onClick, className, onKeyDown, ...rest } : HeaderLogoProps
 	const navigate = useNavigate()
 
 	const handleAction = () => {
-
-		if (key !== "default") navigate({ pathname : "/" }, { replace : true })
-		else navigate({ pathname : "/" }, { replace : true })		
+		if (key !== "default") {
+			navigate({ pathname : "/" }, { replace : true })
+		} else {
+			navigate({ pathname : "/" }, { replace : true })
+		}
 	}
 
     const handleClick = (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => {
@@ -196,7 +203,6 @@ export function AppSidebar({ posY, onNavClick, onCloseClick, isToggled, isDetach
 		if (!sidebarRef.current) return
 
 		if (isToggled) {
-			// setIsHidden(true)
 			animate(sidebarRef.current, {
 				x : ["100%", "0"],
 				duration : 400,

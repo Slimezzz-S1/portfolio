@@ -18,8 +18,10 @@ export default function TextCarousel({ texts, className, style, overrideClassNam
 	const [addTimer, clearTimers] = useTimers()
 
 	useEffect(() => {
-		if (!isVisible) return () => {
+		if (!isVisible) {
 			clearTimers()
+			
+			return
 		}
 
 		const increment = () => {
@@ -73,15 +75,7 @@ function Texts({ texts, currentIndex }: TextsProps) {
 	return (
 		<>
 			{positions.map((pos, k) => (
-				<div
-					key={k}
-					aria-hidden={k === 1}
-					style={{ "--y": `${pos * 100}%` } as React.CSSProperties}
-					className={twMerge(
-						"absolute top-0 left-0 w-full h-full translate-y-(--y) transition-transform",
-						Math.abs(pos - (prev.current[k] ?? pos)) > n && "transition-none"
-					)}
-				>
+				<div key={k} aria-hidden={k === 1} style={{ "--y": `${pos * 100}%` } as React.CSSProperties} className={"absolute top-0 left-0 w-full h-full translate-y-(--y) transition-transform " + (Math.abs(pos - (prev.current[k] ?? pos)) > n && "transition-none")}>
 					{texts.map((text, index) => (
 						<div key={index}>{text}</div>
 					))}

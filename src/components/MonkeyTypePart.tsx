@@ -90,9 +90,7 @@ export default function MonkeyTypePart() {
 		<div className="flex flex-col-reverse lg:flex-row-reverse border items-center gap-4">
 			<div className="flex flex-col w-sm max-w-full gap-2">
 				<Options items={CATEGORIES} value={currentCategory} onValueChange={setCurrentCategory} />
-
 				<Options items={MODE_LIST} value={currentMode} onValueChange={changeMode} />
-
 				<Options items={MODES[currentMode]} value={currentMode2} onValueChange={setCurrentMode2} />
 			</div>
 
@@ -126,7 +124,6 @@ function Card({ date, wpm, rawWpm, accuracy, mode, mode2, category, overrideClas
 	const [categoryIndex, setCategoryIndex] = useState<number>(0)
 	const [modeIndex, setModeIndex] = useState<number>(0)
 	const [mode2Index, setMode2Index] = useState<number>(0)
-
 
 	useEffect(() => {
 		setCategoryIndex(CATEGORIES.indexOf(category ?? ""))
