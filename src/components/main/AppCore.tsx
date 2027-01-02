@@ -21,7 +21,6 @@ interface AppBurgerProps extends BaseComponentProps {
 }
 
 interface AppSidebarProps {
-	posY : number
 	isDetached : boolean
 	onNavClick? : (e : React.MouseEvent<HTMLButtonElement, MouseEvent>) => void
 	onCloseClick? : (e : React.MouseEvent<HTMLDivElement, MouseEvent>) => void
@@ -141,7 +140,7 @@ export function AppHeader() {
         </div>
 
         {isSidebarToggledOnce && (
-            <AppSidebar posY={rootRef.current?.getBoundingClientRect().height ?? 0} onCloseClick={handleSideBarCloseClick} onNavClick={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} isDetached={isDetached} onTransition={handleUnclickable} />
+            <AppSidebar onCloseClick={handleSideBarCloseClick} onNavClick={() => setIsSidebarToggled(!isSidebarToggled)} isToggled={isSidebarToggled} isDetached={isDetached} onTransition={handleUnclickable} />
         )}
 		</>
 	)
@@ -194,7 +193,7 @@ export function AppFooter() {
     )
 }
 
-export function AppSidebar({ posY, onNavClick, onCloseClick, isToggled, isDetached, onTransition } : AppSidebarProps) {
+export function AppSidebar({ onNavClick, onCloseClick, isToggled, isDetached, onTransition } : AppSidebarProps) {
 	const sidebarRef = useRef<HTMLDivElement>(null)
 	const [isHidden, setIsHidden] = useState<boolean>(true)
 	const [isTransitioning, setIsTransitioning] = useState<boolean>(false)
@@ -238,7 +237,7 @@ export function AppSidebar({ posY, onNavClick, onCloseClick, isToggled, isDetach
 	}
 
 	return createPortal(
-		<aside ref={sidebarRef} style={{ "--y" : (posY ?? "0") + "px", "opacity" : isHidden ? "0" : "1"} as React.CSSProperties} className={"fixed top-0 right-0 w-4/5 md:w-1/2 lg:w-fit lg:min-w-96 h-screen z-100 bg-root-bg md:border-l-3 flex flex-col justify-between p-4 opacity-(--opacity) " + (isTransitioning || isHidden && "pointer-events-none")}>
+		<aside ref={sidebarRef} style={{"opacity" : isHidden ? "0" : "1"} as React.CSSProperties} className={"fixed top-0 right-0 w-4/5 md:w-1/2 lg:w-fit lg:min-w-96 h-screen z-100 flex flex-col justify-between p-4 opacity-(--opacity) bg-root-bg " + (isTransitioning || isHidden && "pointer-events-none")}>
 			<div className={"flex justify-end " + (isDetached ? "p-4 xs:p-4 xsm:p-6 sm:p-8 pb-0" : "p-0")}>
 				<AppBurger onClick={handlecClickClose} isToggled={true} />
 			</div>
@@ -251,7 +250,7 @@ export function AppSidebar({ posY, onNavClick, onCloseClick, isToggled, isDetach
 				</h2>
 
 				<h2 className="text-2xl font-bold">
-					2026
+					{new Date().getFullYear()}
 				</h2>
 			</div>
 		</aside>,

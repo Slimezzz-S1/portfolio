@@ -29,12 +29,6 @@ interface ItemIconsProps {
 	mode? : "icons" | "tiles" | "details"
 }
 
-interface SkillPartProps {
-	title : string
-	items : ItemProps[]
-	titleDirection? : textDirection
-}
-
 interface SkillPartTitleProps extends BaseComponentProps {
 	subText? : string
 	text : string
@@ -44,13 +38,6 @@ interface SkillPartTitleProps extends BaseComponentProps {
 const languages = languagesData
 const tools = toolsData
 const apps = appsData
-
-const TYPING_TIME_MODES = ["time 15", "time 30", "time 60", "time 120"] as const
-const TYPING_WORDS_MODES = ["words 10", "words 25", "words 50", "words 100"] as const
-
-type TypingTimeMode = typeof TYPING_TIME_MODES[number]
-type TypingWordsMode = typeof TYPING_WORDS_MODES[number]
-export type TypingMode = TypingTimeMode | TypingWordsMode
 
 export function ItemIcon({ name, Icon, color, descriptions, className, style, onClick, overrideClassName = false, overrideStyle = false } : ItemComponentProps) {
 	return (
@@ -141,21 +128,9 @@ export function ItemIcons({ items = languages, mode = "icons" } : ItemIconsProps
 	}
 }
 
-function SkillPart({ title, items, titleDirection = "start" } : SkillPartProps) {
-	return (
-		<div>
-			<SkillPartTitle text={title} direction={titleDirection} />
-
-			<div className={title.toLowerCase() == "tools" ? "flex flex-col gap-4 justify-center lg:grid grid-cols-2 xl:grid-cols-3" : "flex gap-4 justify-center flex-wrap"}>
-				<ItemIcons items={items} mode={title.toLowerCase() == "tools" ? "details" : "icons"} />
-			</div>
-		</div>
-	)
-}
-
 function SkillPartTitle({text, subText, className, style, overrideClassName = false, direction = "start", ...rest} : Omit<SkillPartTitleProps, "overrideStyle">) {
 	return (
-		<div style={style} className={overrideClassName ? className : twMerge("m-4", className)} {...rest}>
+		<div style={style} className={overrideClassName ? className : twMerge("mb-4", className)} {...rest}>
 			<h2 className={"text-5xl font-bold mb-4" + " " + (direction === "end" ? "text-end" : direction === "center" ? "text-center" : "text-start")}>
 				{text} <span className="text-lg opacity-50 font-normal" >{subText}</span>
 			</h2>
@@ -169,14 +144,14 @@ export default function SkillSection() {
 	const navigate = useNavigate()
 
 	return (
-		<section className="p-4 xs:p-4 xsm:p-6 sm:p-8 flex flex-col gap-4 items-stretch">
+		<section className="p-4 xs:p-4 xsm:p-6 sm:p-8 flex flex-col gap-8 items-stretch">
 
 			<SkillPartTitle text="Typing" subText="fastest" />
 
 			<MonkeyTypeDetailed />
 
 			<div className="flex flex-col lg:flex-row gap-16">
-				<div className="flex-1 w-full lg:w-1/2 flex flex-col justify-center items-start">
+				<div className="flex-1 w-full lg:w-1/2 flex flex-col justify-center items-start py-8">
 					<h1 className="text-7xl font-black">
 						What I use
 					</h1>
@@ -195,11 +170,18 @@ export default function SkillSection() {
 				</div>
 			</div>
 
-			<div className="flex flex-col gap-4">
-				<SkillPart title="Tools" items={tools} titleDirection="center" />
+			<div className="flex flex-col gap-6 items-center">
+				<h1 className="text-4xl font-bold">
+					Theres more to me than meets the eye
+				</h1>
+
+				<p>
+					These are the summary of my skill, you can find out more by pressing this button
+				</p>
+
+				<Button text="More" className="self-center w-90 max-w-full" onClick={() => navigate("/skills")} />
 			</div>
 
-			<Button text="More" className="self-center w-90 max-w-full" onClick={() => navigate("/skills")} />
 		</section>
 	)
 }
